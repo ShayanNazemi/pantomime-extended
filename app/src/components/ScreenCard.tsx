@@ -1,5 +1,4 @@
 import { Grid, IconButton } from "@material-ui/core"
-import { green } from "@material-ui/core/colors"
 import CancelIcon from "@material-ui/icons/Cancel"
 import CheckCircleIcon from "@material-ui/icons/CheckCircle"
 import BowlCard from "components/BowlCard"
@@ -11,6 +10,7 @@ import {
   useRejectCardMutation,
 } from "generated/graphql"
 import * as React from "react"
+import { palette } from "theme"
 
 function ScreenCard(props: {
   card: CurrentGameSubscription["games"][0]["cards"][0]
@@ -48,7 +48,7 @@ function ScreenCard(props: {
             </Grid>
             <Grid item>
               <IconButton
-                style={{ color: green[600] }}
+                style={{ color: palette.successInk }}
                 onClick={() => {
                   acceptCard({
                     variables: {

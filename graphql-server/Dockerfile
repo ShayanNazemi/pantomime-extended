@@ -1,4 +1,4 @@
-FROM hasura/graphql-engine:v1.3.3.cli-migrations-v2
+FROM hasura/graphql-engine:v2.51.11-ce.cli-migrations-v2
 
 COPY graphql-server/migrations /hasura-migrations
 COPY graphql-server/metadata /hasura-metadata

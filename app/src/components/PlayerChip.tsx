@@ -1,8 +1,8 @@
 import { Chip } from "@material-ui/core"
-import { grey } from "@material-ui/core/colors"
 import LoopIcon from "@material-ui/icons/Loop"
-import { Team } from "lib/team"
+import { Team, TeamColor } from "lib/team"
 import * as React from "react"
+import { muted } from "theme"
 
 interface Props {
   username?: string
@@ -20,7 +20,7 @@ const PlayerChip: React.FC<Props> = (props) => {
         props.handleSwitch && (
           <LoopIcon
             style={{
-              color: grey[600],
+              color: muted,
               backgroundColor: "transparent",
               cursor: "pointer",
             }}
@@ -29,12 +29,13 @@ const PlayerChip: React.FC<Props> = (props) => {
         )
       }
       key={username}
-      color={
+      style={
         props.team
-          ? props.team === Team.Red
-            ? "secondary"
-            : "primary"
-          : "default"
+          ? {
+              color: TeamColor[props.team as Team],
+              borderColor: TeamColor[props.team as Team],
+            }
+          : undefined
       }
       variant="outlined"
       size="small"

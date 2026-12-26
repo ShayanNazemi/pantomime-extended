@@ -7,7 +7,6 @@ import {
   Typography,
   withStyles,
 } from "@material-ui/core"
-import { green, grey } from "@material-ui/core/colors"
 import bell from "assets/audio/bell.mp3"
 import BowlCard from "components/BowlCard"
 import { PlayerChipList } from "components/PlayerChipList"
@@ -31,6 +30,7 @@ import * as React from "react"
 import { isMobile } from "react-device-detect"
 import { Trans, useTranslation } from "react-i18next"
 import useSound from "use-sound"
+import { muted, palette } from "theme"
 
 enum ShownCardStatus {
   Complete = "complete",
@@ -41,9 +41,9 @@ enum ShownCardStatus {
 
 const GreenCheckbox = withStyles({
   root: {
-    color: grey[600],
+    color: muted,
     "&$checked": {
-      color: green[600],
+      color: palette.success,
     },
   },
   checked: {},
@@ -220,7 +220,7 @@ function YourTurnContent(props: {
                 {activeCard ? (
                   <Typography variant="h5">{activeCard.word}</Typography>
                 ) : (
-                  <div style={{ textAlign: "center", color: grey[600] }}>
+                  <div style={{ textAlign: "center", color: palette.mutedInk }}>
                     {t("play.yourTurn.emptyCard", "You'll see cards here!")}
                   </div>
                 )}
@@ -283,7 +283,7 @@ function YourTurnContent(props: {
                       </Box>
                       {shownCardsInActiveTurn.get(cardId)?.status ===
                         ShownCardStatus.Skipped && (
-                        <Box color={grey[600]}>
+                        <Box color={muted}>
                           (
                           {t(
                             "play.yourTurn.cardButton.skip",
@@ -510,7 +510,7 @@ function YourTurnContent(props: {
 
         {!isMobile &&
           props.activeTurnPlayState === ActiveTurnPlayState.Playing && (
-            <Grid item style={{ color: grey[600] }}>
+            <Grid item style={{ color: muted }}>
               {currentGame.allow_card_skips
                 ? t(
                     "play.yourTurn.shortcutHelper.withSkips",

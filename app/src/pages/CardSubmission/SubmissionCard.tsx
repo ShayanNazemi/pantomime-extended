@@ -1,7 +1,7 @@
 import { TextField } from "@material-ui/core"
 import BowlCard from "components/BowlCard"
 import { CurrentGameContext } from "contexts/CurrentGame"
-import { lowerCase } from "lodash"
+import { wordKey } from "lib/cards"
 import * as React from "react"
 import { useTranslation } from "react-i18next"
 
@@ -16,14 +16,13 @@ function SubmissionCard(props: {
     return (
       !!currentGame.starting_letter &&
       word.length > 0 &&
-      word[0].toLocaleUpperCase() !==
-        currentGame.starting_letter.toLocaleUpperCase()
+      !wordKey(word).startsWith(wordKey(currentGame.starting_letter))
     )
   }
 
   const hasSimilarSubmissionError = (word: string) => {
-    const submittedWords = currentGame.cards.map((card) => lowerCase(card.word))
-    return submittedWords.includes(lowerCase(word))
+    const submittedWords = currentGame.cards.map((card) => wordKey(card.word))
+    return submittedWords.includes(wordKey(word))
   }
 
   return (

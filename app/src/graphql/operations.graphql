@@ -34,6 +34,7 @@ subscription CurrentGame($joinCode: String!) {
     starting_letter
     seconds_per_turn
     num_entries_per_player
+    num_ai_cards
     allow_card_skips
     screen_cards
     card_play_style
@@ -55,6 +56,7 @@ subscription CurrentGame($joinCode: String!) {
       word
       player_id
       is_allowed
+      is_ai
     }
     players {
       id

@@ -1,5 +1,52 @@
 - table:
     schema: public
+    name: ai_card_ratings
+  object_relationships:
+  - name: card
+    using:
+      foreign_key_constraint_on: card_id
+  insert_permissions:
+  - role: player
+    permission:
+      check:
+        card:
+          _and:
+          - is_ai:
+              _eq: true
+          - game:
+              host_id:
+                _eq: X-Hasura-User-Id
+          - game:
+              state:
+                _eq: ended
+      columns:
+      - card_id
+      - stars
+  select_permissions:
+  - role: player
+    permission:
+      columns:
+      - card_id
+      - stars
+      filter:
+        card:
+          game:
+            players:
+              id:
+                _eq: X-Hasura-User-Id
+  update_permissions:
+  - role: player
+    permission:
+      columns:
+      - stars
+      filter:
+        card:
+          game:
+            host_id:
+              _eq: X-Hasura-User-Id
+      check: null
+- table:
+    schema: public
     name: cards
   object_relationships:
   - name: game
@@ -28,6 +75,7 @@
       - created_at
       - game_id
       - id
+      - is_ai
       - is_allowed
       - player_id
       - updated_at
@@ -45,6 +93,8 @@
       - word
       filter:
         _and:
+        - is_ai:
+            _eq: false
         - game:
             players:
               id:
@@ -141,6 +191,7 @@
       - host_id
       - id
       - join_code
+      - num_ai_cards
       - num_entries_per_player
       - screen_cards
       - seconds_per_turn
@@ -161,6 +212,7 @@
       - host_id
       - id
       - join_code
+      - num_ai_cards
       - num_entries_per_player
       - screen_cards
       - seconds_per_turn

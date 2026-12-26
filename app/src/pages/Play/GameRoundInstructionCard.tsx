@@ -1,5 +1,7 @@
 import { Box, Button, Paper, styled, Typography } from "@material-ui/core"
 import { useTitleStyle } from "index"
+import { roundName } from "lib/rounds"
+import { capitalize } from "lodash"
 import * as React from "react"
 import { useTranslation } from "react-i18next"
 
@@ -11,8 +13,8 @@ export enum GameRound {
 
 export const GameRounds = [
   GameRound.Taboo,
-  GameRound.Charades,
   GameRound.Password,
+  GameRound.Charades,
 ]
 
 export const GameRoundDescription: Record<GameRound, string> = {
@@ -25,13 +27,13 @@ export const GameRoundDescription: Record<GameRound, string> = {
 }
 
 function GameRoundInstructionCard(props: {
-  round: GameRound | string
+  round: string
   roundNumber: number
   onDismiss: () => void
 }) {
   const { t } = useTranslation()
   const titleClasses = useTitleStyle()
-  let description = GameRoundDescription[props.round as GameRound]
+  let description = GameRoundDescription[capitalize(props.round) as GameRound]
 
   if (description) {
     description = t(
@@ -49,9 +51,9 @@ function GameRoundInstructionCard(props: {
     <StyledPaper elevation={2}>
       <Box p={1}>
         <Typography className={titleClasses.title} variant="h5">
-          {`${t("howToPlay.round.heading", "Round")} ${props.roundNumber}: ${
-            props.round
-          }`}
+          {`${t("howToPlay.round.heading", "Round")} ${
+            props.roundNumber
+          }: ${roundName(t, props.round)}`}
         </Typography>
       </Box>
       <Box p={1}>{description}</Box>

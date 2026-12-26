@@ -81,7 +81,14 @@ function Join(props: { onBack: () => void }) {
             variant="outlined"
             value={joinCode}
             onChange={({ target: { value } }) => setJoinCode(value)}
-            inputProps={{ maxLength: 4, style: { textTransform: "uppercase" } }}
+            inputProps={{
+              maxLength: 4,
+              style: {
+                textTransform: "uppercase",
+                direction: "ltr",
+                textAlign: "center",
+              },
+            }}
             style={{ textTransform: "uppercase" }}
           ></TextField>
         </Grid>

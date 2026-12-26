@@ -6,6 +6,7 @@ import {
   useUpdateGameStateMutation,
 } from "generated/graphql"
 import { teamsWithSequence } from "lib/team"
+import { useDealAiCards } from "lib/useDealAiCards"
 import * as React from "react"
 import { useTranslation } from "react-i18next"
 
@@ -14,13 +15,18 @@ function AssignTeamsButton() {
   const currentGame = React.useContext(CurrentGameContext)
   const [updateGameState] = useUpdateGameStateMutation()
   const [updateAllPlayers] = useUpdateAllPlayersMutation()
+  const dealAiCards = useDealAiCards()
+  const [dealing, setDealing] = React.useState(false)
 
   return (
     <Button
       size="large"
       variant="contained"
       color="primary"
+      disabled={dealing}
       onClick={async () => {
+        setDealing(true)
+        await dealAiCards()
         const players = teamsWithSequence(currentGame.players)
         await updateAllPlayers({
           variables: {
@@ -40,7 +46,9 @@ function AssignTeamsButton() {
         })
       }}
     >
-      {t("cardSubmission.assignTeamsButton", "Assign Teams")}
+      {dealing && currentGame.num_ai_cards
+        ? t("cardSubmission.dealingButton", "Adding mystery cards...")
+        : t("cardSubmission.assignTeamsButton", "Assign Teams")}
     </Button>
   )
 }

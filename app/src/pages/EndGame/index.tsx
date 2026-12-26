@@ -1,20 +1,20 @@
-import { Box, Button, Divider, Grid, Link, Typography } from "@material-ui/core"
-import BuyMeACoffeeButton from "components/BuyMeACoffeeButton"
+import { Box, Button, Divider, Grid, Typography } from "@material-ui/core"
 import { PlayerChipList } from "components/PlayerChipList"
 import { CurrentGameContext } from "contexts/CurrentGame"
 import { CurrentPlayerContext } from "contexts/CurrentPlayer"
 import { useTitleStyle } from "index"
 import { teamScore } from "lib/score"
 import { Team, TeamColor } from "lib/team"
-import { filter, flatMap, isEmpty, reject } from "lodash"
+import { filter, flatMap, isEmpty, reject, some } from "lodash"
+import AiCards from "pages/EndGame/AiCards"
 import * as React from "react"
 import { Trans, useTranslation } from "react-i18next"
 import { Redirect } from "react-router-dom"
 import {
-  FacebookIcon,
-  FacebookShareButton,
-  TwitterIcon,
-  TwitterShareButton,
+  WhatsappIcon,
+  WhatsappShareButton,
+  TelegramIcon,
+  TelegramShareButton,
 } from "react-share"
 import routes from "routes"
 
@@ -63,8 +63,7 @@ function EndGame() {
 
   const shareContent = t(
     "end.shareContent",
-    "Just had a great time playing {{ url }} online, you should check it out!",
-    { url: "fishbowl-game.com" }
+    "Just had a great time playing this online, you should check it out!"
   )
 
   return (
@@ -122,6 +121,16 @@ function EndGame() {
             score: scoresByPlayer.get(currentPlayer.id) || 0,
           })}
         </Grid>
+        {some(currentGame.cards, "is_ai") && (
+          <>
+            <Grid item>
+              <Divider variant="fullWidth"></Divider>
+            </Grid>
+            <Grid item>
+              <AiCards />
+            </Grid>
+          </>
+        )}
         <Grid item>
           <Divider variant="fullWidth"></Divider>
         </Grid>
@@ -141,36 +150,22 @@ function EndGame() {
 
           <Grid container justify="center" spacing={2}>
             <Grid item>
-              <TwitterShareButton
-                url={"fishbowl-game.com"}
+              <TelegramShareButton
+                url={window.location.origin}
                 title={shareContent}
               >
-                <TwitterIcon size={50} round />
-              </TwitterShareButton>
+                <TelegramIcon size={50} round />
+              </TelegramShareButton>
             </Grid>
             <Grid item>
-              <FacebookShareButton
-                url={"fishbowl-game.com"}
+              <WhatsappShareButton
+                url={window.location.origin}
                 title={shareContent}
               >
-                <FacebookIcon size={50} round />
-              </FacebookShareButton>
+                <WhatsappIcon size={50} round />
+              </WhatsappShareButton>
             </Grid>
           </Grid>
-          <Trans t={t} i18nKey="end.thanks.support">
-            <Box pb={1} pt={2}>
-              Or support the project by
-            </Box>
-            <Box py={2}>
-              <BuyMeACoffeeButton>Buying us a coffee</BuyMeACoffeeButton>
-            </Box>
-            <Box py={1}>
-              <Link href="https://forms.gle/L9qWMsnAUghXqqxE9" target="_blank">
-                sharing your feedback
-              </Link>
-              , and playing again soon!
-            </Box>
-          </Trans>
         </Grid>
         <Grid item>
           <Divider variant="fullWidth"></Divider>

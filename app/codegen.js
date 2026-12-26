@@ -2,8 +2,7 @@ module.exports = {
   schema: {
     [process.env.REACT_APP_FISHBOWL_GRAPHQL_ENDPOINT]: {
       headers: {
-        "X-Hasura-Admin-Secret":
-          process.env.REACT_APP_FISHBOWL_HASURA_ADMIN_SECRET,
+        "X-Hasura-Admin-Secret": process.env.HASURA_ADMIN_SECRET,
       },
     },
   },

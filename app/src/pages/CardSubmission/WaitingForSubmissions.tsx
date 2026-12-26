@@ -1,5 +1,5 @@
 import { Grid, Typography } from "@material-ui/core"
-import Fishbowl from "components/Fishbowl"
+import Hat from "components/Hat"
 import PlayerChip from "components/PlayerChip"
 import ScreenCard from "components/ScreenCard"
 import { CurrentGameContext } from "contexts/CurrentGame"
@@ -29,7 +29,8 @@ function WaitingForSubmissions() {
   }
 
   const total = numEntriesPerPlayer * numPlayers
-  const submittedOrAcceptedSoFar = currentGame.cards.length
+  // The AI's cards arrive while teams are being assigned; don't count them.
+  const submittedOrAcceptedSoFar = reject(currentGame.cards, "is_ai").length
 
   const waitingForPlayers = reject(currentGame.players, (player) => {
     return (
@@ -132,7 +133,7 @@ function WaitingForSubmissions() {
         </div>
       ) : !unscreenedCards.length ? (
         <div style={{ marginTop: 50 }}>
-          <Fishbowl />
+          <Hat />
         </div>
       ) : null}
     </>

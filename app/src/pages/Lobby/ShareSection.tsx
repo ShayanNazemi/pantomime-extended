@@ -1,9 +1,9 @@
 import { Button, Grid, TextField, Typography } from "@material-ui/core"
-import { green } from "@material-ui/core/colors"
 import { CurrentGameContext } from "contexts/CurrentGame"
 import * as React from "react"
 import Clipboard from "react-clipboard.js"
 import { useTranslation } from "react-i18next"
+import { palette } from "theme"
 
 function ShareSection() {
   const { t } = useTranslation()
@@ -32,6 +32,7 @@ function ShareSection() {
               ""
             )}
             fullWidth
+            inputProps={{ className: "ltr-field" }}
             InputProps={{
               readOnly: true,
             }}
@@ -47,7 +48,7 @@ function ShareSection() {
               color="default"
               style={
                 copyButtonClicked
-                  ? { backgroundColor: green[600], color: "#fff" }
+                  ? { backgroundColor: palette.success, color: palette.ink }
                   : {}
               }
               onClick={() => setCopyButtonClicked(true)}

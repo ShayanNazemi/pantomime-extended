@@ -12,7 +12,201 @@ export type Scalars = {
   timestamptz: any;
   uuid: any;
   jsonb: any;
-  json: any;
+  smallint: any;
+};
+
+export type AddAiCardsOutput = {
+  added: Scalars['Int'];
+  source: Scalars['String'];
+};
+
+export type AiCardRatings = {
+  card?: Maybe<Cards>;
+  card_id?: Maybe<Scalars['uuid']>;
+  created_at: Scalars['timestamptz'];
+  id: Scalars['uuid'];
+  stars: Scalars['smallint'];
+  updated_at: Scalars['timestamptz'];
+  word: Scalars['String'];
+};
+
+export type AiCardRatingsAggregate = {
+  aggregate?: Maybe<AiCardRatingsAggregateFields>;
+  nodes: Array<AiCardRatings>;
+};
+
+export type AiCardRatingsAggregateFields = {
+  avg?: Maybe<AiCardRatingsAvgFields>;
+  count: Scalars['Int'];
+  max?: Maybe<AiCardRatingsMaxFields>;
+  min?: Maybe<AiCardRatingsMinFields>;
+  stddev?: Maybe<AiCardRatingsStddevFields>;
+  stddev_pop?: Maybe<AiCardRatingsStddevPopFields>;
+  stddev_samp?: Maybe<AiCardRatingsStddevSampFields>;
+  sum?: Maybe<AiCardRatingsSumFields>;
+  var_pop?: Maybe<AiCardRatingsVarPopFields>;
+  var_samp?: Maybe<AiCardRatingsVarSampFields>;
+  variance?: Maybe<AiCardRatingsVarianceFields>;
+};
+
+
+export type AiCardRatingsAggregateFieldsCountArgs = {
+  columns?: Maybe<Array<AiCardRatingsSelectColumn>>;
+  distinct?: Maybe<Scalars['Boolean']>;
+};
+
+export type AiCardRatingsAvgFields = {
+  stars?: Maybe<Scalars['Float']>;
+};
+
+export type AiCardRatingsBoolExp = {
+  _and?: Maybe<Array<AiCardRatingsBoolExp>>;
+  _not?: Maybe<AiCardRatingsBoolExp>;
+  _or?: Maybe<Array<AiCardRatingsBoolExp>>;
+  card?: Maybe<CardsBoolExp>;
+  card_id?: Maybe<UuidComparisonExp>;
+  created_at?: Maybe<TimestamptzComparisonExp>;
+  id?: Maybe<UuidComparisonExp>;
+  stars?: Maybe<SmallintComparisonExp>;
+  updated_at?: Maybe<TimestamptzComparisonExp>;
+  word?: Maybe<StringComparisonExp>;
+};
+
+export enum AiCardRatingsConstraint {
+  AiCardRatingsCardIdKey = 'ai_card_ratings_card_id_key',
+  AiCardRatingsPkey = 'ai_card_ratings_pkey'
+}
+
+export type AiCardRatingsIncInput = {
+  stars?: Maybe<Scalars['smallint']>;
+};
+
+export type AiCardRatingsInsertInput = {
+  card?: Maybe<CardsObjRelInsertInput>;
+  card_id?: Maybe<Scalars['uuid']>;
+  created_at?: Maybe<Scalars['timestamptz']>;
+  id?: Maybe<Scalars['uuid']>;
+  stars?: Maybe<Scalars['smallint']>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
+  word?: Maybe<Scalars['String']>;
+};
+
+export type AiCardRatingsMaxFields = {
+  card_id?: Maybe<Scalars['uuid']>;
+  created_at?: Maybe<Scalars['timestamptz']>;
+  id?: Maybe<Scalars['uuid']>;
+  stars?: Maybe<Scalars['smallint']>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
+  word?: Maybe<Scalars['String']>;
+};
+
+export type AiCardRatingsMinFields = {
+  card_id?: Maybe<Scalars['uuid']>;
+  created_at?: Maybe<Scalars['timestamptz']>;
+  id?: Maybe<Scalars['uuid']>;
+  stars?: Maybe<Scalars['smallint']>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
+  word?: Maybe<Scalars['String']>;
+};
+
+export type AiCardRatingsMutationResponse = {
+  affected_rows: Scalars['Int'];
+  returning: Array<AiCardRatings>;
+};
+
+export type AiCardRatingsOnConflict = {
+  constraint: AiCardRatingsConstraint;
+  update_columns: Array<AiCardRatingsUpdateColumn>;
+  where?: Maybe<AiCardRatingsBoolExp>;
+};
+
+export type AiCardRatingsOrderBy = {
+  card?: Maybe<CardsOrderBy>;
+  card_id?: Maybe<OrderBy>;
+  created_at?: Maybe<OrderBy>;
+  id?: Maybe<OrderBy>;
+  stars?: Maybe<OrderBy>;
+  updated_at?: Maybe<OrderBy>;
+  word?: Maybe<OrderBy>;
+};
+
+export type AiCardRatingsPkColumnsInput = {
+  id: Scalars['uuid'];
+};
+
+export enum AiCardRatingsSelectColumn {
+  CardId = 'card_id',
+  CreatedAt = 'created_at',
+  Id = 'id',
+  Stars = 'stars',
+  UpdatedAt = 'updated_at',
+  Word = 'word'
+}
+
+export type AiCardRatingsSetInput = {
+  card_id?: Maybe<Scalars['uuid']>;
+  created_at?: Maybe<Scalars['timestamptz']>;
+  id?: Maybe<Scalars['uuid']>;
+  stars?: Maybe<Scalars['smallint']>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
+  word?: Maybe<Scalars['String']>;
+};
+
+export type AiCardRatingsStddevFields = {
+  stars?: Maybe<Scalars['Float']>;
+};
+
+export type AiCardRatingsStddevPopFields = {
+  stars?: Maybe<Scalars['Float']>;
+};
+
+export type AiCardRatingsStddevSampFields = {
+  stars?: Maybe<Scalars['Float']>;
+};
+
+export type AiCardRatingsStreamCursorInput = {
+  initial_value: AiCardRatingsStreamCursorValueInput;
+  ordering?: Maybe<CursorOrdering>;
+};
+
+export type AiCardRatingsStreamCursorValueInput = {
+  card_id?: Maybe<Scalars['uuid']>;
+  created_at?: Maybe<Scalars['timestamptz']>;
+  id?: Maybe<Scalars['uuid']>;
+  stars?: Maybe<Scalars['smallint']>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
+  word?: Maybe<Scalars['String']>;
+};
+
+export type AiCardRatingsSumFields = {
+  stars?: Maybe<Scalars['smallint']>;
+};
+
+export enum AiCardRatingsUpdateColumn {
+  CardId = 'card_id',
+  CreatedAt = 'created_at',
+  Id = 'id',
+  Stars = 'stars',
+  UpdatedAt = 'updated_at',
+  Word = 'word'
+}
+
+export type AiCardRatingsUpdates = {
+  _inc?: Maybe<AiCardRatingsIncInput>;
+  _set?: Maybe<AiCardRatingsSetInput>;
+  where: AiCardRatingsBoolExp;
+};
+
+export type AiCardRatingsVarPopFields = {
+  stars?: Maybe<Scalars['Float']>;
+};
+
+export type AiCardRatingsVarSampFields = {
+  stars?: Maybe<Scalars['Float']>;
+};
+
+export type AiCardRatingsVarianceFields = {
+  stars?: Maybe<Scalars['Float']>;
 };
 
 export type BooleanComparisonExp = {
@@ -32,8 +226,9 @@ export type Cards = {
   game: Games;
   game_id: Scalars['uuid'];
   id: Scalars['uuid'];
+  is_ai: Scalars['Boolean'];
   is_allowed?: Maybe<Scalars['Boolean']>;
-  player_id: Scalars['uuid'];
+  player_id?: Maybe<Scalars['uuid']>;
   updated_at?: Maybe<Scalars['timestamptz']>;
   word: Scalars['String'];
 };
@@ -43,8 +238,35 @@ export type CardsAggregate = {
   nodes: Array<Cards>;
 };
 
+export type CardsAggregateBoolExp = {
+  bool_and?: Maybe<CardsAggregateBoolExpBoolAnd>;
+  bool_or?: Maybe<CardsAggregateBoolExpBoolOr>;
+  count?: Maybe<CardsAggregateBoolExpCount>;
+};
+
+export type CardsAggregateBoolExpBoolAnd = {
+  arguments: CardsSelectColumnCardsAggregateBoolExpBoolAndArgumentsColumns;
+  distinct?: Maybe<Scalars['Boolean']>;
+  filter?: Maybe<CardsBoolExp>;
+  predicate: BooleanComparisonExp;
+};
+
+export type CardsAggregateBoolExpBoolOr = {
+  arguments: CardsSelectColumnCardsAggregateBoolExpBoolOrArgumentsColumns;
+  distinct?: Maybe<Scalars['Boolean']>;
+  filter?: Maybe<CardsBoolExp>;
+  predicate: BooleanComparisonExp;
+};
+
+export type CardsAggregateBoolExpCount = {
+  arguments?: Maybe<Array<CardsSelectColumn>>;
+  distinct?: Maybe<Scalars['Boolean']>;
+  filter?: Maybe<CardsBoolExp>;
+  predicate: IntComparisonExp;
+};
+
 export type CardsAggregateFields = {
-  count?: Maybe<Scalars['Int']>;
+  count: Scalars['Int'];
   max?: Maybe<CardsMaxFields>;
   min?: Maybe<CardsMinFields>;
 };
@@ -67,13 +289,14 @@ export type CardsArrRelInsertInput = {
 };
 
 export type CardsBoolExp = {
-  _and?: Maybe<Array<Maybe<CardsBoolExp>>>;
+  _and?: Maybe<Array<CardsBoolExp>>;
   _not?: Maybe<CardsBoolExp>;
-  _or?: Maybe<Array<Maybe<CardsBoolExp>>>;
+  _or?: Maybe<Array<CardsBoolExp>>;
   created_at?: Maybe<TimestamptzComparisonExp>;
   game?: Maybe<GamesBoolExp>;
   game_id?: Maybe<UuidComparisonExp>;
   id?: Maybe<UuidComparisonExp>;
+  is_ai?: Maybe<BooleanComparisonExp>;
   is_allowed?: Maybe<BooleanComparisonExp>;
   player_id?: Maybe<UuidComparisonExp>;
   updated_at?: Maybe<TimestamptzComparisonExp>;
@@ -89,6 +312,7 @@ export type CardsInsertInput = {
   game?: Maybe<GamesObjRelInsertInput>;
   game_id?: Maybe<Scalars['uuid']>;
   id?: Maybe<Scalars['uuid']>;
+  is_ai?: Maybe<Scalars['Boolean']>;
   is_allowed?: Maybe<Scalars['Boolean']>;
   player_id?: Maybe<Scalars['uuid']>;
   updated_at?: Maybe<Scalars['timestamptz']>;
@@ -152,6 +376,7 @@ export type CardsOrderBy = {
   game?: Maybe<GamesOrderBy>;
   game_id?: Maybe<OrderBy>;
   id?: Maybe<OrderBy>;
+  is_ai?: Maybe<OrderBy>;
   is_allowed?: Maybe<OrderBy>;
   player_id?: Maybe<OrderBy>;
   updated_at?: Maybe<OrderBy>;
@@ -166,16 +391,44 @@ export enum CardsSelectColumn {
   CreatedAt = 'created_at',
   GameId = 'game_id',
   Id = 'id',
+  IsAi = 'is_ai',
   IsAllowed = 'is_allowed',
   PlayerId = 'player_id',
   UpdatedAt = 'updated_at',
   Word = 'word'
 }
 
+export enum CardsSelectColumnCardsAggregateBoolExpBoolAndArgumentsColumns {
+  IsAi = 'is_ai',
+  IsAllowed = 'is_allowed'
+}
+
+export enum CardsSelectColumnCardsAggregateBoolExpBoolOrArgumentsColumns {
+  IsAi = 'is_ai',
+  IsAllowed = 'is_allowed'
+}
+
 export type CardsSetInput = {
   created_at?: Maybe<Scalars['timestamptz']>;
   game_id?: Maybe<Scalars['uuid']>;
   id?: Maybe<Scalars['uuid']>;
+  is_ai?: Maybe<Scalars['Boolean']>;
+  is_allowed?: Maybe<Scalars['Boolean']>;
+  player_id?: Maybe<Scalars['uuid']>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
+  word?: Maybe<Scalars['String']>;
+};
+
+export type CardsStreamCursorInput = {
+  initial_value: CardsStreamCursorValueInput;
+  ordering?: Maybe<CursorOrdering>;
+};
+
+export type CardsStreamCursorValueInput = {
+  created_at?: Maybe<Scalars['timestamptz']>;
+  game_id?: Maybe<Scalars['uuid']>;
+  id?: Maybe<Scalars['uuid']>;
+  is_ai?: Maybe<Scalars['Boolean']>;
   is_allowed?: Maybe<Scalars['Boolean']>;
   player_id?: Maybe<Scalars['uuid']>;
   updated_at?: Maybe<Scalars['timestamptz']>;
@@ -186,10 +439,21 @@ export enum CardsUpdateColumn {
   CreatedAt = 'created_at',
   GameId = 'game_id',
   Id = 'id',
+  IsAi = 'is_ai',
   IsAllowed = 'is_allowed',
   PlayerId = 'player_id',
   UpdatedAt = 'updated_at',
   Word = 'word'
+}
+
+export type CardsUpdates = {
+  _set?: Maybe<CardsSetInput>;
+  where: CardsBoolExp;
+};
+
+export enum CursorOrdering {
+  Asc = 'ASC',
+  Desc = 'DESC'
 }
 
 export type GameCardPlayStyle = {
@@ -202,7 +466,7 @@ export type GameCardPlayStyleAggregate = {
 };
 
 export type GameCardPlayStyleAggregateFields = {
-  count?: Maybe<Scalars['Int']>;
+  count: Scalars['Int'];
   max?: Maybe<GameCardPlayStyleMaxFields>;
   min?: Maybe<GameCardPlayStyleMinFields>;
 };
@@ -213,21 +477,10 @@ export type GameCardPlayStyleAggregateFieldsCountArgs = {
   distinct?: Maybe<Scalars['Boolean']>;
 };
 
-export type GameCardPlayStyleAggregateOrderBy = {
-  count?: Maybe<OrderBy>;
-  max?: Maybe<GameCardPlayStyleMaxOrderBy>;
-  min?: Maybe<GameCardPlayStyleMinOrderBy>;
-};
-
-export type GameCardPlayStyleArrRelInsertInput = {
-  data: Array<GameCardPlayStyleInsertInput>;
-  on_conflict?: Maybe<GameCardPlayStyleOnConflict>;
-};
-
 export type GameCardPlayStyleBoolExp = {
-  _and?: Maybe<Array<Maybe<GameCardPlayStyleBoolExp>>>;
+  _and?: Maybe<Array<GameCardPlayStyleBoolExp>>;
   _not?: Maybe<GameCardPlayStyleBoolExp>;
-  _or?: Maybe<Array<Maybe<GameCardPlayStyleBoolExp>>>;
+  _or?: Maybe<Array<GameCardPlayStyleBoolExp>>;
   value?: Maybe<StringComparisonExp>;
 };
 
@@ -257,26 +510,13 @@ export type GameCardPlayStyleMaxFields = {
   value?: Maybe<Scalars['String']>;
 };
 
-export type GameCardPlayStyleMaxOrderBy = {
-  value?: Maybe<OrderBy>;
-};
-
 export type GameCardPlayStyleMinFields = {
   value?: Maybe<Scalars['String']>;
-};
-
-export type GameCardPlayStyleMinOrderBy = {
-  value?: Maybe<OrderBy>;
 };
 
 export type GameCardPlayStyleMutationResponse = {
   affected_rows: Scalars['Int'];
   returning: Array<GameCardPlayStyle>;
-};
-
-export type GameCardPlayStyleObjRelInsertInput = {
-  data: GameCardPlayStyleInsertInput;
-  on_conflict?: Maybe<GameCardPlayStyleOnConflict>;
 };
 
 export type GameCardPlayStyleOnConflict = {
@@ -301,9 +541,23 @@ export type GameCardPlayStyleSetInput = {
   value?: Maybe<Scalars['String']>;
 };
 
+export type GameCardPlayStyleStreamCursorInput = {
+  initial_value: GameCardPlayStyleStreamCursorValueInput;
+  ordering?: Maybe<CursorOrdering>;
+};
+
+export type GameCardPlayStyleStreamCursorValueInput = {
+  value?: Maybe<Scalars['String']>;
+};
+
 export enum GameCardPlayStyleUpdateColumn {
   Value = 'value'
 }
+
+export type GameCardPlayStyleUpdates = {
+  _set?: Maybe<GameCardPlayStyleSetInput>;
+  where: GameCardPlayStyleBoolExp;
+};
 
 export type GameState = {
   value: Scalars['String'];
@@ -315,7 +569,7 @@ export type GameStateAggregate = {
 };
 
 export type GameStateAggregateFields = {
-  count?: Maybe<Scalars['Int']>;
+  count: Scalars['Int'];
   max?: Maybe<GameStateMaxFields>;
   min?: Maybe<GameStateMinFields>;
 };
@@ -326,21 +580,10 @@ export type GameStateAggregateFieldsCountArgs = {
   distinct?: Maybe<Scalars['Boolean']>;
 };
 
-export type GameStateAggregateOrderBy = {
-  count?: Maybe<OrderBy>;
-  max?: Maybe<GameStateMaxOrderBy>;
-  min?: Maybe<GameStateMinOrderBy>;
-};
-
-export type GameStateArrRelInsertInput = {
-  data: Array<GameStateInsertInput>;
-  on_conflict?: Maybe<GameStateOnConflict>;
-};
-
 export type GameStateBoolExp = {
-  _and?: Maybe<Array<Maybe<GameStateBoolExp>>>;
+  _and?: Maybe<Array<GameStateBoolExp>>;
   _not?: Maybe<GameStateBoolExp>;
-  _or?: Maybe<Array<Maybe<GameStateBoolExp>>>;
+  _or?: Maybe<Array<GameStateBoolExp>>;
   value?: Maybe<StringComparisonExp>;
 };
 
@@ -372,26 +615,13 @@ export type GameStateMaxFields = {
   value?: Maybe<Scalars['String']>;
 };
 
-export type GameStateMaxOrderBy = {
-  value?: Maybe<OrderBy>;
-};
-
 export type GameStateMinFields = {
   value?: Maybe<Scalars['String']>;
-};
-
-export type GameStateMinOrderBy = {
-  value?: Maybe<OrderBy>;
 };
 
 export type GameStateMutationResponse = {
   affected_rows: Scalars['Int'];
   returning: Array<GameState>;
-};
-
-export type GameStateObjRelInsertInput = {
-  data: GameStateInsertInput;
-  on_conflict?: Maybe<GameStateOnConflict>;
 };
 
 export type GameStateOnConflict = {
@@ -416,9 +646,23 @@ export type GameStateSetInput = {
   value?: Maybe<Scalars['String']>;
 };
 
+export type GameStateStreamCursorInput = {
+  initial_value: GameStateStreamCursorValueInput;
+  ordering?: Maybe<CursorOrdering>;
+};
+
+export type GameStateStreamCursorValueInput = {
+  value?: Maybe<Scalars['String']>;
+};
+
 export enum GameStateUpdateColumn {
   Value = 'value'
 }
+
+export type GameStateUpdates = {
+  _set?: Maybe<GameStateSetInput>;
+  where: GameStateBoolExp;
+};
 
 export type Games = {
   allow_card_skips: Scalars['Boolean'];
@@ -430,6 +674,7 @@ export type Games = {
   host_id?: Maybe<Scalars['uuid']>;
   id: Scalars['uuid'];
   join_code?: Maybe<Scalars['String']>;
+  num_ai_cards: Scalars['Int'];
   num_entries_per_player?: Maybe<Scalars['Int']>;
   players: Array<Players>;
   players_aggregate: PlayersAggregate;
@@ -523,7 +768,7 @@ export type GamesAggregate = {
 
 export type GamesAggregateFields = {
   avg?: Maybe<GamesAvgFields>;
-  count?: Maybe<Scalars['Int']>;
+  count: Scalars['Int'];
   max?: Maybe<GamesMaxFields>;
   min?: Maybe<GamesMinFields>;
   stddev?: Maybe<GamesStddevFields>;
@@ -541,55 +786,37 @@ export type GamesAggregateFieldsCountArgs = {
   distinct?: Maybe<Scalars['Boolean']>;
 };
 
-export type GamesAggregateOrderBy = {
-  avg?: Maybe<GamesAvgOrderBy>;
-  count?: Maybe<OrderBy>;
-  max?: Maybe<GamesMaxOrderBy>;
-  min?: Maybe<GamesMinOrderBy>;
-  stddev?: Maybe<GamesStddevOrderBy>;
-  stddev_pop?: Maybe<GamesStddevPopOrderBy>;
-  stddev_samp?: Maybe<GamesStddevSampOrderBy>;
-  sum?: Maybe<GamesSumOrderBy>;
-  var_pop?: Maybe<GamesVarPopOrderBy>;
-  var_samp?: Maybe<GamesVarSampOrderBy>;
-  variance?: Maybe<GamesVarianceOrderBy>;
-};
-
-export type GamesArrRelInsertInput = {
-  data: Array<GamesInsertInput>;
-  on_conflict?: Maybe<GamesOnConflict>;
-};
-
 export type GamesAvgFields = {
+  num_ai_cards?: Maybe<Scalars['Float']>;
   num_entries_per_player?: Maybe<Scalars['Float']>;
   seconds_per_turn?: Maybe<Scalars['Float']>;
 };
 
-export type GamesAvgOrderBy = {
-  num_entries_per_player?: Maybe<OrderBy>;
-  seconds_per_turn?: Maybe<OrderBy>;
-};
-
 export type GamesBoolExp = {
-  _and?: Maybe<Array<Maybe<GamesBoolExp>>>;
+  _and?: Maybe<Array<GamesBoolExp>>;
   _not?: Maybe<GamesBoolExp>;
-  _or?: Maybe<Array<Maybe<GamesBoolExp>>>;
+  _or?: Maybe<Array<GamesBoolExp>>;
   allow_card_skips?: Maybe<BooleanComparisonExp>;
   card_play_style?: Maybe<GameCardPlayStyleEnumComparisonExp>;
   cards?: Maybe<CardsBoolExp>;
+  cards_aggregate?: Maybe<CardsAggregateBoolExp>;
   created_at?: Maybe<TimestamptzComparisonExp>;
   host?: Maybe<PlayersBoolExp>;
   host_id?: Maybe<UuidComparisonExp>;
   id?: Maybe<UuidComparisonExp>;
   join_code?: Maybe<StringComparisonExp>;
+  num_ai_cards?: Maybe<IntComparisonExp>;
   num_entries_per_player?: Maybe<IntComparisonExp>;
   players?: Maybe<PlayersBoolExp>;
+  players_aggregate?: Maybe<PlayersAggregateBoolExp>;
   rounds?: Maybe<RoundsBoolExp>;
+  rounds_aggregate?: Maybe<RoundsAggregateBoolExp>;
   screen_cards?: Maybe<BooleanComparisonExp>;
   seconds_per_turn?: Maybe<IntComparisonExp>;
   starting_letter?: Maybe<StringComparisonExp>;
   state?: Maybe<GameStateEnumComparisonExp>;
   turns?: Maybe<TurnsBoolExp>;
+  turns_aggregate?: Maybe<TurnsAggregateBoolExp>;
   updated_at?: Maybe<TimestamptzComparisonExp>;
 };
 
@@ -600,6 +827,7 @@ export enum GamesConstraint {
 }
 
 export type GamesIncInput = {
+  num_ai_cards?: Maybe<Scalars['Int']>;
   num_entries_per_player?: Maybe<Scalars['Int']>;
   seconds_per_turn?: Maybe<Scalars['Int']>;
 };
@@ -613,6 +841,7 @@ export type GamesInsertInput = {
   host_id?: Maybe<Scalars['uuid']>;
   id?: Maybe<Scalars['uuid']>;
   join_code?: Maybe<Scalars['String']>;
+  num_ai_cards?: Maybe<Scalars['Int']>;
   num_entries_per_player?: Maybe<Scalars['Int']>;
   players?: Maybe<PlayersArrRelInsertInput>;
   rounds?: Maybe<RoundsArrRelInsertInput>;
@@ -629,21 +858,11 @@ export type GamesMaxFields = {
   host_id?: Maybe<Scalars['uuid']>;
   id?: Maybe<Scalars['uuid']>;
   join_code?: Maybe<Scalars['String']>;
+  num_ai_cards?: Maybe<Scalars['Int']>;
   num_entries_per_player?: Maybe<Scalars['Int']>;
   seconds_per_turn?: Maybe<Scalars['Int']>;
   starting_letter?: Maybe<Scalars['String']>;
   updated_at?: Maybe<Scalars['timestamptz']>;
-};
-
-export type GamesMaxOrderBy = {
-  created_at?: Maybe<OrderBy>;
-  host_id?: Maybe<OrderBy>;
-  id?: Maybe<OrderBy>;
-  join_code?: Maybe<OrderBy>;
-  num_entries_per_player?: Maybe<OrderBy>;
-  seconds_per_turn?: Maybe<OrderBy>;
-  starting_letter?: Maybe<OrderBy>;
-  updated_at?: Maybe<OrderBy>;
 };
 
 export type GamesMinFields = {
@@ -651,21 +870,11 @@ export type GamesMinFields = {
   host_id?: Maybe<Scalars['uuid']>;
   id?: Maybe<Scalars['uuid']>;
   join_code?: Maybe<Scalars['String']>;
+  num_ai_cards?: Maybe<Scalars['Int']>;
   num_entries_per_player?: Maybe<Scalars['Int']>;
   seconds_per_turn?: Maybe<Scalars['Int']>;
   starting_letter?: Maybe<Scalars['String']>;
   updated_at?: Maybe<Scalars['timestamptz']>;
-};
-
-export type GamesMinOrderBy = {
-  created_at?: Maybe<OrderBy>;
-  host_id?: Maybe<OrderBy>;
-  id?: Maybe<OrderBy>;
-  join_code?: Maybe<OrderBy>;
-  num_entries_per_player?: Maybe<OrderBy>;
-  seconds_per_turn?: Maybe<OrderBy>;
-  starting_letter?: Maybe<OrderBy>;
-  updated_at?: Maybe<OrderBy>;
 };
 
 export type GamesMutationResponse = {
@@ -693,6 +902,7 @@ export type GamesOrderBy = {
   host_id?: Maybe<OrderBy>;
   id?: Maybe<OrderBy>;
   join_code?: Maybe<OrderBy>;
+  num_ai_cards?: Maybe<OrderBy>;
   num_entries_per_player?: Maybe<OrderBy>;
   players_aggregate?: Maybe<PlayersAggregateOrderBy>;
   rounds_aggregate?: Maybe<RoundsAggregateOrderBy>;
@@ -715,6 +925,7 @@ export enum GamesSelectColumn {
   HostId = 'host_id',
   Id = 'id',
   JoinCode = 'join_code',
+  NumAiCards = 'num_ai_cards',
   NumEntriesPerPlayer = 'num_entries_per_player',
   ScreenCards = 'screen_cards',
   SecondsPerTurn = 'seconds_per_turn',
@@ -730,6 +941,7 @@ export type GamesSetInput = {
   host_id?: Maybe<Scalars['uuid']>;
   id?: Maybe<Scalars['uuid']>;
   join_code?: Maybe<Scalars['String']>;
+  num_ai_cards?: Maybe<Scalars['Int']>;
   num_entries_per_player?: Maybe<Scalars['Int']>;
   screen_cards?: Maybe<Scalars['Boolean']>;
   seconds_per_turn?: Maybe<Scalars['Int']>;
@@ -739,43 +951,48 @@ export type GamesSetInput = {
 };
 
 export type GamesStddevFields = {
+  num_ai_cards?: Maybe<Scalars['Float']>;
   num_entries_per_player?: Maybe<Scalars['Float']>;
   seconds_per_turn?: Maybe<Scalars['Float']>;
-};
-
-export type GamesStddevOrderBy = {
-  num_entries_per_player?: Maybe<OrderBy>;
-  seconds_per_turn?: Maybe<OrderBy>;
 };
 
 export type GamesStddevPopFields = {
+  num_ai_cards?: Maybe<Scalars['Float']>;
   num_entries_per_player?: Maybe<Scalars['Float']>;
   seconds_per_turn?: Maybe<Scalars['Float']>;
-};
-
-export type GamesStddevPopOrderBy = {
-  num_entries_per_player?: Maybe<OrderBy>;
-  seconds_per_turn?: Maybe<OrderBy>;
 };
 
 export type GamesStddevSampFields = {
+  num_ai_cards?: Maybe<Scalars['Float']>;
   num_entries_per_player?: Maybe<Scalars['Float']>;
   seconds_per_turn?: Maybe<Scalars['Float']>;
 };
 
-export type GamesStddevSampOrderBy = {
-  num_entries_per_player?: Maybe<OrderBy>;
-  seconds_per_turn?: Maybe<OrderBy>;
+export type GamesStreamCursorInput = {
+  initial_value: GamesStreamCursorValueInput;
+  ordering?: Maybe<CursorOrdering>;
+};
+
+export type GamesStreamCursorValueInput = {
+  allow_card_skips?: Maybe<Scalars['Boolean']>;
+  card_play_style?: Maybe<GameCardPlayStyleEnum>;
+  created_at?: Maybe<Scalars['timestamptz']>;
+  host_id?: Maybe<Scalars['uuid']>;
+  id?: Maybe<Scalars['uuid']>;
+  join_code?: Maybe<Scalars['String']>;
+  num_ai_cards?: Maybe<Scalars['Int']>;
+  num_entries_per_player?: Maybe<Scalars['Int']>;
+  screen_cards?: Maybe<Scalars['Boolean']>;
+  seconds_per_turn?: Maybe<Scalars['Int']>;
+  starting_letter?: Maybe<Scalars['String']>;
+  state?: Maybe<GameStateEnum>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
 };
 
 export type GamesSumFields = {
+  num_ai_cards?: Maybe<Scalars['Int']>;
   num_entries_per_player?: Maybe<Scalars['Int']>;
   seconds_per_turn?: Maybe<Scalars['Int']>;
-};
-
-export type GamesSumOrderBy = {
-  num_entries_per_player?: Maybe<OrderBy>;
-  seconds_per_turn?: Maybe<OrderBy>;
 };
 
 export enum GamesUpdateColumn {
@@ -785,6 +1002,7 @@ export enum GamesUpdateColumn {
   HostId = 'host_id',
   Id = 'id',
   JoinCode = 'join_code',
+  NumAiCards = 'num_ai_cards',
   NumEntriesPerPlayer = 'num_entries_per_player',
   ScreenCards = 'screen_cards',
   SecondsPerTurn = 'seconds_per_turn',
@@ -793,34 +1011,28 @@ export enum GamesUpdateColumn {
   UpdatedAt = 'updated_at'
 }
 
-export type GamesVarPopFields = {
-  num_entries_per_player?: Maybe<Scalars['Float']>;
-  seconds_per_turn?: Maybe<Scalars['Float']>;
+export type GamesUpdates = {
+  _inc?: Maybe<GamesIncInput>;
+  _set?: Maybe<GamesSetInput>;
+  where: GamesBoolExp;
 };
 
-export type GamesVarPopOrderBy = {
-  num_entries_per_player?: Maybe<OrderBy>;
-  seconds_per_turn?: Maybe<OrderBy>;
+export type GamesVarPopFields = {
+  num_ai_cards?: Maybe<Scalars['Float']>;
+  num_entries_per_player?: Maybe<Scalars['Float']>;
+  seconds_per_turn?: Maybe<Scalars['Float']>;
 };
 
 export type GamesVarSampFields = {
+  num_ai_cards?: Maybe<Scalars['Float']>;
   num_entries_per_player?: Maybe<Scalars['Float']>;
   seconds_per_turn?: Maybe<Scalars['Float']>;
-};
-
-export type GamesVarSampOrderBy = {
-  num_entries_per_player?: Maybe<OrderBy>;
-  seconds_per_turn?: Maybe<OrderBy>;
 };
 
 export type GamesVarianceFields = {
+  num_ai_cards?: Maybe<Scalars['Float']>;
   num_entries_per_player?: Maybe<Scalars['Float']>;
   seconds_per_turn?: Maybe<Scalars['Float']>;
-};
-
-export type GamesVarianceOrderBy = {
-  num_entries_per_player?: Maybe<OrderBy>;
-  seconds_per_turn?: Maybe<OrderBy>;
 };
 
 export type IntComparisonExp = {
@@ -841,20 +1053,12 @@ export type JoinGameOutput = {
 };
 
 
-export type JsonComparisonExp = {
-  _eq?: Maybe<Scalars['json']>;
-  _gt?: Maybe<Scalars['json']>;
-  _gte?: Maybe<Scalars['json']>;
-  _in?: Maybe<Array<Scalars['json']>>;
-  _is_null?: Maybe<Scalars['Boolean']>;
-  _lt?: Maybe<Scalars['json']>;
-  _lte?: Maybe<Scalars['json']>;
-  _neq?: Maybe<Scalars['json']>;
-  _nin?: Maybe<Array<Scalars['json']>>;
+export type JsonbCastExp = {
+  String?: Maybe<StringComparisonExp>;
 };
 
-
 export type JsonbComparisonExp = {
+  _cast?: Maybe<JsonbCastExp>;
   _contained_in?: Maybe<Scalars['jsonb']>;
   _contains?: Maybe<Scalars['jsonb']>;
   _eq?: Maybe<Scalars['jsonb']>;
@@ -865,6 +1069,8 @@ export type JsonbComparisonExp = {
   _has_keys_any?: Maybe<Array<Scalars['String']>>;
   _in?: Maybe<Array<Scalars['jsonb']>>;
   _is_null?: Maybe<Scalars['Boolean']>;
+  _jsonb_path_exists?: Maybe<Scalars['String']>;
+  _jsonb_path_match?: Maybe<Scalars['String']>;
   _lt?: Maybe<Scalars['jsonb']>;
   _lte?: Maybe<Scalars['jsonb']>;
   _neq?: Maybe<Scalars['jsonb']>;
@@ -872,6 +1078,9 @@ export type JsonbComparisonExp = {
 };
 
 export type MutationRoot = {
+  addAiCards?: Maybe<AddAiCardsOutput>;
+  delete_ai_card_ratings?: Maybe<AiCardRatingsMutationResponse>;
+  delete_ai_card_ratings_by_pk?: Maybe<AiCardRatings>;
   delete_cards?: Maybe<CardsMutationResponse>;
   delete_cards_by_pk?: Maybe<Cards>;
   delete_game_card_play_style?: Maybe<GameCardPlayStyleMutationResponse>;
@@ -888,6 +1097,8 @@ export type MutationRoot = {
   delete_turn_scorings_by_pk?: Maybe<TurnScorings>;
   delete_turns?: Maybe<TurnsMutationResponse>;
   delete_turns_by_pk?: Maybe<Turns>;
+  insert_ai_card_ratings?: Maybe<AiCardRatingsMutationResponse>;
+  insert_ai_card_ratings_one?: Maybe<AiCardRatings>;
   insert_cards?: Maybe<CardsMutationResponse>;
   insert_cards_one?: Maybe<Cards>;
   insert_game_card_play_style?: Maybe<GameCardPlayStyleMutationResponse>;
@@ -906,22 +1117,48 @@ export type MutationRoot = {
   insert_turns_one?: Maybe<Turns>;
   joinGame?: Maybe<JoinGameOutput>;
   newGame?: Maybe<NewGameOutput>;
+  update_ai_card_ratings?: Maybe<AiCardRatingsMutationResponse>;
+  update_ai_card_ratings_by_pk?: Maybe<AiCardRatings>;
+  update_ai_card_ratings_many?: Maybe<Array<Maybe<AiCardRatingsMutationResponse>>>;
   update_cards?: Maybe<CardsMutationResponse>;
   update_cards_by_pk?: Maybe<Cards>;
+  update_cards_many?: Maybe<Array<Maybe<CardsMutationResponse>>>;
   update_game_card_play_style?: Maybe<GameCardPlayStyleMutationResponse>;
   update_game_card_play_style_by_pk?: Maybe<GameCardPlayStyle>;
+  update_game_card_play_style_many?: Maybe<Array<Maybe<GameCardPlayStyleMutationResponse>>>;
   update_game_state?: Maybe<GameStateMutationResponse>;
   update_game_state_by_pk?: Maybe<GameState>;
+  update_game_state_many?: Maybe<Array<Maybe<GameStateMutationResponse>>>;
   update_games?: Maybe<GamesMutationResponse>;
   update_games_by_pk?: Maybe<Games>;
+  update_games_many?: Maybe<Array<Maybe<GamesMutationResponse>>>;
   update_players?: Maybe<PlayersMutationResponse>;
   update_players_by_pk?: Maybe<Players>;
+  update_players_many?: Maybe<Array<Maybe<PlayersMutationResponse>>>;
   update_rounds?: Maybe<RoundsMutationResponse>;
   update_rounds_by_pk?: Maybe<Rounds>;
+  update_rounds_many?: Maybe<Array<Maybe<RoundsMutationResponse>>>;
   update_turn_scorings?: Maybe<TurnScoringsMutationResponse>;
   update_turn_scorings_by_pk?: Maybe<TurnScorings>;
+  update_turn_scorings_many?: Maybe<Array<Maybe<TurnScoringsMutationResponse>>>;
   update_turns?: Maybe<TurnsMutationResponse>;
   update_turns_by_pk?: Maybe<Turns>;
+  update_turns_many?: Maybe<Array<Maybe<TurnsMutationResponse>>>;
+};
+
+
+export type MutationRootAddAiCardsArgs = {
+  gameId: Scalars['String'];
+};
+
+
+export type MutationRootDeleteAiCardRatingsArgs = {
+  where: AiCardRatingsBoolExp;
+};
+
+
+export type MutationRootDeleteAiCardRatingsByPkArgs = {
+  id: Scalars['uuid'];
 };
 
 
@@ -1002,6 +1239,18 @@ export type MutationRootDeleteTurnsArgs = {
 
 export type MutationRootDeleteTurnsByPkArgs = {
   id: Scalars['uuid'];
+};
+
+
+export type MutationRootInsertAiCardRatingsArgs = {
+  objects: Array<AiCardRatingsInsertInput>;
+  on_conflict?: Maybe<AiCardRatingsOnConflict>;
+};
+
+
+export type MutationRootInsertAiCardRatingsOneArgs = {
+  object: AiCardRatingsInsertInput;
+  on_conflict?: Maybe<AiCardRatingsOnConflict>;
 };
 
 
@@ -1107,6 +1356,25 @@ export type MutationRootJoinGameArgs = {
 };
 
 
+export type MutationRootUpdateAiCardRatingsArgs = {
+  _inc?: Maybe<AiCardRatingsIncInput>;
+  _set?: Maybe<AiCardRatingsSetInput>;
+  where: AiCardRatingsBoolExp;
+};
+
+
+export type MutationRootUpdateAiCardRatingsByPkArgs = {
+  _inc?: Maybe<AiCardRatingsIncInput>;
+  _set?: Maybe<AiCardRatingsSetInput>;
+  pk_columns: AiCardRatingsPkColumnsInput;
+};
+
+
+export type MutationRootUpdateAiCardRatingsManyArgs = {
+  updates: Array<AiCardRatingsUpdates>;
+};
+
+
 export type MutationRootUpdateCardsArgs = {
   _set?: Maybe<CardsSetInput>;
   where: CardsBoolExp;
@@ -1116,6 +1384,11 @@ export type MutationRootUpdateCardsArgs = {
 export type MutationRootUpdateCardsByPkArgs = {
   _set?: Maybe<CardsSetInput>;
   pk_columns: CardsPkColumnsInput;
+};
+
+
+export type MutationRootUpdateCardsManyArgs = {
+  updates: Array<CardsUpdates>;
 };
 
 
@@ -1131,6 +1404,11 @@ export type MutationRootUpdateGameCardPlayStyleByPkArgs = {
 };
 
 
+export type MutationRootUpdateGameCardPlayStyleManyArgs = {
+  updates: Array<GameCardPlayStyleUpdates>;
+};
+
+
 export type MutationRootUpdateGameStateArgs = {
   _set?: Maybe<GameStateSetInput>;
   where: GameStateBoolExp;
@@ -1140,6 +1418,11 @@ export type MutationRootUpdateGameStateArgs = {
 export type MutationRootUpdateGameStateByPkArgs = {
   _set?: Maybe<GameStateSetInput>;
   pk_columns: GameStatePkColumnsInput;
+};
+
+
+export type MutationRootUpdateGameStateManyArgs = {
+  updates: Array<GameStateUpdates>;
 };
 
 
@@ -1157,6 +1440,11 @@ export type MutationRootUpdateGamesByPkArgs = {
 };
 
 
+export type MutationRootUpdateGamesManyArgs = {
+  updates: Array<GamesUpdates>;
+};
+
+
 export type MutationRootUpdatePlayersArgs = {
   _inc?: Maybe<PlayersIncInput>;
   _set?: Maybe<PlayersSetInput>;
@@ -1168,6 +1456,11 @@ export type MutationRootUpdatePlayersByPkArgs = {
   _inc?: Maybe<PlayersIncInput>;
   _set?: Maybe<PlayersSetInput>;
   pk_columns: PlayersPkColumnsInput;
+};
+
+
+export type MutationRootUpdatePlayersManyArgs = {
+  updates: Array<PlayersUpdates>;
 };
 
 
@@ -1185,6 +1478,11 @@ export type MutationRootUpdateRoundsByPkArgs = {
 };
 
 
+export type MutationRootUpdateRoundsManyArgs = {
+  updates: Array<RoundsUpdates>;
+};
+
+
 export type MutationRootUpdateTurnScoringsArgs = {
   _inc?: Maybe<TurnScoringsIncInput>;
   _set?: Maybe<TurnScoringsSetInput>;
@@ -1196,6 +1494,11 @@ export type MutationRootUpdateTurnScoringsByPkArgs = {
   _inc?: Maybe<TurnScoringsIncInput>;
   _set?: Maybe<TurnScoringsSetInput>;
   pk_columns: TurnScoringsPkColumnsInput;
+};
+
+
+export type MutationRootUpdateTurnScoringsManyArgs = {
+  updates: Array<TurnScoringsUpdates>;
 };
 
 
@@ -1220,6 +1523,11 @@ export type MutationRootUpdateTurnsByPkArgs = {
   _prepend?: Maybe<TurnsPrependInput>;
   _set?: Maybe<TurnsSetInput>;
   pk_columns: TurnsPkColumnsInput;
+};
+
+
+export type MutationRootUpdateTurnsManyArgs = {
+  updates: Array<TurnsUpdates>;
 };
 
 export type NewGameOutput = {
@@ -1252,9 +1560,20 @@ export type PlayersAggregate = {
   nodes: Array<Players>;
 };
 
+export type PlayersAggregateBoolExp = {
+  count?: Maybe<PlayersAggregateBoolExpCount>;
+};
+
+export type PlayersAggregateBoolExpCount = {
+  arguments?: Maybe<Array<PlayersSelectColumn>>;
+  distinct?: Maybe<Scalars['Boolean']>;
+  filter?: Maybe<PlayersBoolExp>;
+  predicate: IntComparisonExp;
+};
+
 export type PlayersAggregateFields = {
   avg?: Maybe<PlayersAvgFields>;
-  count?: Maybe<Scalars['Int']>;
+  count: Scalars['Int'];
   max?: Maybe<PlayersMaxFields>;
   min?: Maybe<PlayersMinFields>;
   stddev?: Maybe<PlayersStddevFields>;
@@ -1300,9 +1619,9 @@ export type PlayersAvgOrderBy = {
 };
 
 export type PlayersBoolExp = {
-  _and?: Maybe<Array<Maybe<PlayersBoolExp>>>;
+  _and?: Maybe<Array<PlayersBoolExp>>;
   _not?: Maybe<PlayersBoolExp>;
-  _or?: Maybe<Array<Maybe<PlayersBoolExp>>>;
+  _or?: Maybe<Array<PlayersBoolExp>>;
   client_uuid?: Maybe<UuidComparisonExp>;
   created_at?: Maybe<TimestamptzComparisonExp>;
   game?: Maybe<GamesBoolExp>;
@@ -1457,6 +1776,22 @@ export type PlayersStddevSampOrderBy = {
   team_sequence?: Maybe<OrderBy>;
 };
 
+export type PlayersStreamCursorInput = {
+  initial_value: PlayersStreamCursorValueInput;
+  ordering?: Maybe<CursorOrdering>;
+};
+
+export type PlayersStreamCursorValueInput = {
+  client_uuid?: Maybe<Scalars['uuid']>;
+  created_at?: Maybe<Scalars['timestamptz']>;
+  game_id?: Maybe<Scalars['uuid']>;
+  id?: Maybe<Scalars['uuid']>;
+  team?: Maybe<Scalars['String']>;
+  team_sequence?: Maybe<Scalars['Int']>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
+  username?: Maybe<Scalars['String']>;
+};
+
 export type PlayersSumFields = {
   team_sequence?: Maybe<Scalars['Int']>;
 };
@@ -1475,6 +1810,12 @@ export enum PlayersUpdateColumn {
   UpdatedAt = 'updated_at',
   Username = 'username'
 }
+
+export type PlayersUpdates = {
+  _inc?: Maybe<PlayersIncInput>;
+  _set?: Maybe<PlayersSetInput>;
+  where: PlayersBoolExp;
+};
 
 export type PlayersVarPopFields = {
   team_sequence?: Maybe<Scalars['Float']>;
@@ -1501,6 +1842,9 @@ export type PlayersVarianceOrderBy = {
 };
 
 export type QueryRoot = {
+  ai_card_ratings: Array<AiCardRatings>;
+  ai_card_ratings_aggregate: AiCardRatingsAggregate;
+  ai_card_ratings_by_pk?: Maybe<AiCardRatings>;
   cards: Array<Cards>;
   cards_aggregate: CardsAggregate;
   cards_by_pk?: Maybe<Cards>;
@@ -1527,6 +1871,29 @@ export type QueryRoot = {
   turns: Array<Turns>;
   turns_aggregate: TurnsAggregate;
   turns_by_pk?: Maybe<Turns>;
+};
+
+
+export type QueryRootAiCardRatingsArgs = {
+  distinct_on?: Maybe<Array<AiCardRatingsSelectColumn>>;
+  limit?: Maybe<Scalars['Int']>;
+  offset?: Maybe<Scalars['Int']>;
+  order_by?: Maybe<Array<AiCardRatingsOrderBy>>;
+  where?: Maybe<AiCardRatingsBoolExp>;
+};
+
+
+export type QueryRootAiCardRatingsAggregateArgs = {
+  distinct_on?: Maybe<Array<AiCardRatingsSelectColumn>>;
+  limit?: Maybe<Scalars['Int']>;
+  offset?: Maybe<Scalars['Int']>;
+  order_by?: Maybe<Array<AiCardRatingsOrderBy>>;
+  where?: Maybe<AiCardRatingsBoolExp>;
+};
+
+
+export type QueryRootAiCardRatingsByPkArgs = {
+  id: Scalars['uuid'];
 };
 
 
@@ -1746,9 +2113,20 @@ export type RoundsAggregate = {
   nodes: Array<Rounds>;
 };
 
+export type RoundsAggregateBoolExp = {
+  count?: Maybe<RoundsAggregateBoolExpCount>;
+};
+
+export type RoundsAggregateBoolExpCount = {
+  arguments?: Maybe<Array<RoundsSelectColumn>>;
+  distinct?: Maybe<Scalars['Boolean']>;
+  filter?: Maybe<RoundsBoolExp>;
+  predicate: IntComparisonExp;
+};
+
 export type RoundsAggregateFields = {
   avg?: Maybe<RoundsAvgFields>;
-  count?: Maybe<Scalars['Int']>;
+  count: Scalars['Int'];
   max?: Maybe<RoundsMaxFields>;
   min?: Maybe<RoundsMinFields>;
   stddev?: Maybe<RoundsStddevFields>;
@@ -1794,9 +2172,9 @@ export type RoundsAvgOrderBy = {
 };
 
 export type RoundsBoolExp = {
-  _and?: Maybe<Array<Maybe<RoundsBoolExp>>>;
+  _and?: Maybe<Array<RoundsBoolExp>>;
   _not?: Maybe<RoundsBoolExp>;
-  _or?: Maybe<Array<Maybe<RoundsBoolExp>>>;
+  _or?: Maybe<Array<RoundsBoolExp>>;
   created_at?: Maybe<TimestamptzComparisonExp>;
   game?: Maybe<GamesBoolExp>;
   game_id?: Maybe<UuidComparisonExp>;
@@ -1865,11 +2243,6 @@ export type RoundsMutationResponse = {
   returning: Array<Rounds>;
 };
 
-export type RoundsObjRelInsertInput = {
-  data: RoundsInsertInput;
-  on_conflict?: Maybe<RoundsOnConflict>;
-};
-
 export type RoundsOnConflict = {
   constraint: RoundsConstraint;
   update_columns: Array<RoundsUpdateColumn>;
@@ -1932,6 +2305,20 @@ export type RoundsStddevSampOrderBy = {
   order_sequence?: Maybe<OrderBy>;
 };
 
+export type RoundsStreamCursorInput = {
+  initial_value: RoundsStreamCursorValueInput;
+  ordering?: Maybe<CursorOrdering>;
+};
+
+export type RoundsStreamCursorValueInput = {
+  created_at?: Maybe<Scalars['timestamptz']>;
+  game_id?: Maybe<Scalars['uuid']>;
+  id?: Maybe<Scalars['uuid']>;
+  order_sequence?: Maybe<Scalars['Int']>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
+  value?: Maybe<Scalars['String']>;
+};
+
 export type RoundsSumFields = {
   order_sequence?: Maybe<Scalars['Int']>;
 };
@@ -1948,6 +2335,12 @@ export enum RoundsUpdateColumn {
   UpdatedAt = 'updated_at',
   Value = 'value'
 }
+
+export type RoundsUpdates = {
+  _inc?: Maybe<RoundsIncInput>;
+  _set?: Maybe<RoundsSetInput>;
+  where: RoundsBoolExp;
+};
 
 export type RoundsVarPopFields = {
   order_sequence?: Maybe<Scalars['Float']>;
@@ -1983,7 +2376,7 @@ export type ServerTimeAggregate = {
 };
 
 export type ServerTimeAggregateFields = {
-  count?: Maybe<Scalars['Int']>;
+  count: Scalars['Int'];
   max?: Maybe<ServerTimeMaxFields>;
   min?: Maybe<ServerTimeMinFields>;
 };
@@ -1994,16 +2387,10 @@ export type ServerTimeAggregateFieldsCountArgs = {
   distinct?: Maybe<Scalars['Boolean']>;
 };
 
-export type ServerTimeAggregateOrderBy = {
-  count?: Maybe<OrderBy>;
-  max?: Maybe<ServerTimeMaxOrderBy>;
-  min?: Maybe<ServerTimeMinOrderBy>;
-};
-
 export type ServerTimeBoolExp = {
-  _and?: Maybe<Array<Maybe<ServerTimeBoolExp>>>;
+  _and?: Maybe<Array<ServerTimeBoolExp>>;
   _not?: Maybe<ServerTimeBoolExp>;
-  _or?: Maybe<Array<Maybe<ServerTimeBoolExp>>>;
+  _or?: Maybe<Array<ServerTimeBoolExp>>;
   now?: Maybe<TimestamptzComparisonExp>;
 };
 
@@ -2011,16 +2398,8 @@ export type ServerTimeMaxFields = {
   now?: Maybe<Scalars['timestamptz']>;
 };
 
-export type ServerTimeMaxOrderBy = {
-  now?: Maybe<OrderBy>;
-};
-
 export type ServerTimeMinFields = {
   now?: Maybe<Scalars['timestamptz']>;
-};
-
-export type ServerTimeMinOrderBy = {
-  now?: Maybe<OrderBy>;
 };
 
 export type ServerTimeOrderBy = {
@@ -2031,12 +2410,35 @@ export enum ServerTimeSelectColumn {
   Now = 'now'
 }
 
+export type ServerTimeStreamCursorInput = {
+  initial_value: ServerTimeStreamCursorValueInput;
+  ordering?: Maybe<CursorOrdering>;
+};
+
+export type ServerTimeStreamCursorValueInput = {
+  now?: Maybe<Scalars['timestamptz']>;
+};
+
+
+export type SmallintComparisonExp = {
+  _eq?: Maybe<Scalars['smallint']>;
+  _gt?: Maybe<Scalars['smallint']>;
+  _gte?: Maybe<Scalars['smallint']>;
+  _in?: Maybe<Array<Scalars['smallint']>>;
+  _is_null?: Maybe<Scalars['Boolean']>;
+  _lt?: Maybe<Scalars['smallint']>;
+  _lte?: Maybe<Scalars['smallint']>;
+  _neq?: Maybe<Scalars['smallint']>;
+  _nin?: Maybe<Array<Scalars['smallint']>>;
+};
+
 export type StringComparisonExp = {
   _eq?: Maybe<Scalars['String']>;
   _gt?: Maybe<Scalars['String']>;
   _gte?: Maybe<Scalars['String']>;
   _ilike?: Maybe<Scalars['String']>;
   _in?: Maybe<Array<Scalars['String']>>;
+  _iregex?: Maybe<Scalars['String']>;
   _is_null?: Maybe<Scalars['Boolean']>;
   _like?: Maybe<Scalars['String']>;
   _lt?: Maybe<Scalars['String']>;
@@ -2044,38 +2446,84 @@ export type StringComparisonExp = {
   _neq?: Maybe<Scalars['String']>;
   _nilike?: Maybe<Scalars['String']>;
   _nin?: Maybe<Array<Scalars['String']>>;
+  _niregex?: Maybe<Scalars['String']>;
   _nlike?: Maybe<Scalars['String']>;
+  _nregex?: Maybe<Scalars['String']>;
   _nsimilar?: Maybe<Scalars['String']>;
+  _regex?: Maybe<Scalars['String']>;
   _similar?: Maybe<Scalars['String']>;
 };
 
 export type SubscriptionRoot = {
+  ai_card_ratings: Array<AiCardRatings>;
+  ai_card_ratings_aggregate: AiCardRatingsAggregate;
+  ai_card_ratings_by_pk?: Maybe<AiCardRatings>;
+  ai_card_ratings_stream: Array<AiCardRatings>;
   cards: Array<Cards>;
   cards_aggregate: CardsAggregate;
   cards_by_pk?: Maybe<Cards>;
+  cards_stream: Array<Cards>;
   game_card_play_style: Array<GameCardPlayStyle>;
   game_card_play_style_aggregate: GameCardPlayStyleAggregate;
   game_card_play_style_by_pk?: Maybe<GameCardPlayStyle>;
+  game_card_play_style_stream: Array<GameCardPlayStyle>;
   game_state: Array<GameState>;
   game_state_aggregate: GameStateAggregate;
   game_state_by_pk?: Maybe<GameState>;
+  game_state_stream: Array<GameState>;
   games: Array<Games>;
   games_aggregate: GamesAggregate;
   games_by_pk?: Maybe<Games>;
+  games_stream: Array<Games>;
   players: Array<Players>;
   players_aggregate: PlayersAggregate;
   players_by_pk?: Maybe<Players>;
+  players_stream: Array<Players>;
   rounds: Array<Rounds>;
   rounds_aggregate: RoundsAggregate;
   rounds_by_pk?: Maybe<Rounds>;
+  rounds_stream: Array<Rounds>;
   server_time: Array<ServerTime>;
   server_time_aggregate: ServerTimeAggregate;
+  server_time_stream: Array<ServerTime>;
   turn_scorings: Array<TurnScorings>;
   turn_scorings_aggregate: TurnScoringsAggregate;
   turn_scorings_by_pk?: Maybe<TurnScorings>;
+  turn_scorings_stream: Array<TurnScorings>;
   turns: Array<Turns>;
   turns_aggregate: TurnsAggregate;
   turns_by_pk?: Maybe<Turns>;
+  turns_stream: Array<Turns>;
+};
+
+
+export type SubscriptionRootAiCardRatingsArgs = {
+  distinct_on?: Maybe<Array<AiCardRatingsSelectColumn>>;
+  limit?: Maybe<Scalars['Int']>;
+  offset?: Maybe<Scalars['Int']>;
+  order_by?: Maybe<Array<AiCardRatingsOrderBy>>;
+  where?: Maybe<AiCardRatingsBoolExp>;
+};
+
+
+export type SubscriptionRootAiCardRatingsAggregateArgs = {
+  distinct_on?: Maybe<Array<AiCardRatingsSelectColumn>>;
+  limit?: Maybe<Scalars['Int']>;
+  offset?: Maybe<Scalars['Int']>;
+  order_by?: Maybe<Array<AiCardRatingsOrderBy>>;
+  where?: Maybe<AiCardRatingsBoolExp>;
+};
+
+
+export type SubscriptionRootAiCardRatingsByPkArgs = {
+  id: Scalars['uuid'];
+};
+
+
+export type SubscriptionRootAiCardRatingsStreamArgs = {
+  batch_size: Scalars['Int'];
+  cursor: Array<Maybe<AiCardRatingsStreamCursorInput>>;
+  where?: Maybe<AiCardRatingsBoolExp>;
 };
 
 
@@ -2102,6 +2550,13 @@ export type SubscriptionRootCardsByPkArgs = {
 };
 
 
+export type SubscriptionRootCardsStreamArgs = {
+  batch_size: Scalars['Int'];
+  cursor: Array<Maybe<CardsStreamCursorInput>>;
+  where?: Maybe<CardsBoolExp>;
+};
+
+
 export type SubscriptionRootGameCardPlayStyleArgs = {
   distinct_on?: Maybe<Array<GameCardPlayStyleSelectColumn>>;
   limit?: Maybe<Scalars['Int']>;
@@ -2122,6 +2577,13 @@ export type SubscriptionRootGameCardPlayStyleAggregateArgs = {
 
 export type SubscriptionRootGameCardPlayStyleByPkArgs = {
   value: Scalars['String'];
+};
+
+
+export type SubscriptionRootGameCardPlayStyleStreamArgs = {
+  batch_size: Scalars['Int'];
+  cursor: Array<Maybe<GameCardPlayStyleStreamCursorInput>>;
+  where?: Maybe<GameCardPlayStyleBoolExp>;
 };
 
 
@@ -2148,6 +2610,13 @@ export type SubscriptionRootGameStateByPkArgs = {
 };
 
 
+export type SubscriptionRootGameStateStreamArgs = {
+  batch_size: Scalars['Int'];
+  cursor: Array<Maybe<GameStateStreamCursorInput>>;
+  where?: Maybe<GameStateBoolExp>;
+};
+
+
 export type SubscriptionRootGamesArgs = {
   distinct_on?: Maybe<Array<GamesSelectColumn>>;
   limit?: Maybe<Scalars['Int']>;
@@ -2168,6 +2637,13 @@ export type SubscriptionRootGamesAggregateArgs = {
 
 export type SubscriptionRootGamesByPkArgs = {
   id: Scalars['uuid'];
+};
+
+
+export type SubscriptionRootGamesStreamArgs = {
+  batch_size: Scalars['Int'];
+  cursor: Array<Maybe<GamesStreamCursorInput>>;
+  where?: Maybe<GamesBoolExp>;
 };
 
 
@@ -2194,6 +2670,13 @@ export type SubscriptionRootPlayersByPkArgs = {
 };
 
 
+export type SubscriptionRootPlayersStreamArgs = {
+  batch_size: Scalars['Int'];
+  cursor: Array<Maybe<PlayersStreamCursorInput>>;
+  where?: Maybe<PlayersBoolExp>;
+};
+
+
 export type SubscriptionRootRoundsArgs = {
   distinct_on?: Maybe<Array<RoundsSelectColumn>>;
   limit?: Maybe<Scalars['Int']>;
@@ -2217,6 +2700,13 @@ export type SubscriptionRootRoundsByPkArgs = {
 };
 
 
+export type SubscriptionRootRoundsStreamArgs = {
+  batch_size: Scalars['Int'];
+  cursor: Array<Maybe<RoundsStreamCursorInput>>;
+  where?: Maybe<RoundsBoolExp>;
+};
+
+
 export type SubscriptionRootServerTimeArgs = {
   distinct_on?: Maybe<Array<ServerTimeSelectColumn>>;
   limit?: Maybe<Scalars['Int']>;
@@ -2231,6 +2721,13 @@ export type SubscriptionRootServerTimeAggregateArgs = {
   limit?: Maybe<Scalars['Int']>;
   offset?: Maybe<Scalars['Int']>;
   order_by?: Maybe<Array<ServerTimeOrderBy>>;
+  where?: Maybe<ServerTimeBoolExp>;
+};
+
+
+export type SubscriptionRootServerTimeStreamArgs = {
+  batch_size: Scalars['Int'];
+  cursor: Array<Maybe<ServerTimeStreamCursorInput>>;
   where?: Maybe<ServerTimeBoolExp>;
 };
 
@@ -2258,6 +2755,13 @@ export type SubscriptionRootTurnScoringsByPkArgs = {
 };
 
 
+export type SubscriptionRootTurnScoringsStreamArgs = {
+  batch_size: Scalars['Int'];
+  cursor: Array<Maybe<TurnScoringsStreamCursorInput>>;
+  where?: Maybe<TurnScoringsBoolExp>;
+};
+
+
 export type SubscriptionRootTurnsArgs = {
   distinct_on?: Maybe<Array<TurnsSelectColumn>>;
   limit?: Maybe<Scalars['Int']>;
@@ -2278,6 +2782,13 @@ export type SubscriptionRootTurnsAggregateArgs = {
 
 export type SubscriptionRootTurnsByPkArgs = {
   id: Scalars['uuid'];
+};
+
+
+export type SubscriptionRootTurnsStreamArgs = {
+  batch_size: Scalars['Int'];
+  cursor: Array<Maybe<TurnsStreamCursorInput>>;
+  where?: Maybe<TurnsBoolExp>;
 };
 
 
@@ -2311,9 +2822,20 @@ export type TurnScoringsAggregate = {
   nodes: Array<TurnScorings>;
 };
 
+export type TurnScoringsAggregateBoolExp = {
+  count?: Maybe<TurnScoringsAggregateBoolExpCount>;
+};
+
+export type TurnScoringsAggregateBoolExpCount = {
+  arguments?: Maybe<Array<TurnScoringsSelectColumn>>;
+  distinct?: Maybe<Scalars['Boolean']>;
+  filter?: Maybe<TurnScoringsBoolExp>;
+  predicate: IntComparisonExp;
+};
+
 export type TurnScoringsAggregateFields = {
   avg?: Maybe<TurnScoringsAvgFields>;
-  count?: Maybe<Scalars['Int']>;
+  count: Scalars['Int'];
   max?: Maybe<TurnScoringsMaxFields>;
   min?: Maybe<TurnScoringsMinFields>;
   stddev?: Maybe<TurnScoringsStddevFields>;
@@ -2359,9 +2881,9 @@ export type TurnScoringsAvgOrderBy = {
 };
 
 export type TurnScoringsBoolExp = {
-  _and?: Maybe<Array<Maybe<TurnScoringsBoolExp>>>;
+  _and?: Maybe<Array<TurnScoringsBoolExp>>;
   _not?: Maybe<TurnScoringsBoolExp>;
-  _or?: Maybe<Array<Maybe<TurnScoringsBoolExp>>>;
+  _or?: Maybe<Array<TurnScoringsBoolExp>>;
   card_id?: Maybe<UuidComparisonExp>;
   created_at?: Maybe<TimestamptzComparisonExp>;
   ended_at?: Maybe<TimestamptzComparisonExp>;
@@ -2448,11 +2970,6 @@ export type TurnScoringsMutationResponse = {
   returning: Array<TurnScorings>;
 };
 
-export type TurnScoringsObjRelInsertInput = {
-  data: TurnScoringsInsertInput;
-  on_conflict?: Maybe<TurnScoringsOnConflict>;
-};
-
 export type TurnScoringsOnConflict = {
   constraint: TurnScoringsConstraint;
   update_columns: Array<TurnScoringsUpdateColumn>;
@@ -2524,6 +3041,23 @@ export type TurnScoringsStddevSampOrderBy = {
   score?: Maybe<OrderBy>;
 };
 
+export type TurnScoringsStreamCursorInput = {
+  initial_value: TurnScoringsStreamCursorValueInput;
+  ordering?: Maybe<CursorOrdering>;
+};
+
+export type TurnScoringsStreamCursorValueInput = {
+  card_id?: Maybe<Scalars['uuid']>;
+  created_at?: Maybe<Scalars['timestamptz']>;
+  ended_at?: Maybe<Scalars['timestamptz']>;
+  id?: Maybe<Scalars['uuid']>;
+  score?: Maybe<Scalars['Int']>;
+  started_at?: Maybe<Scalars['timestamptz']>;
+  status?: Maybe<Scalars['String']>;
+  turn_id?: Maybe<Scalars['uuid']>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
+};
+
 export type TurnScoringsSumFields = {
   score?: Maybe<Scalars['Int']>;
 };
@@ -2543,6 +3077,12 @@ export enum TurnScoringsUpdateColumn {
   TurnId = 'turn_id',
   UpdatedAt = 'updated_at'
 }
+
+export type TurnScoringsUpdates = {
+  _inc?: Maybe<TurnScoringsIncInput>;
+  _set?: Maybe<TurnScoringsSetInput>;
+  where: TurnScoringsBoolExp;
+};
 
 export type TurnScoringsVarPopFields = {
   score?: Maybe<Scalars['Float']>;
@@ -2615,9 +3155,20 @@ export type TurnsAggregate = {
   nodes: Array<Turns>;
 };
 
+export type TurnsAggregateBoolExp = {
+  count?: Maybe<TurnsAggregateBoolExpCount>;
+};
+
+export type TurnsAggregateBoolExpCount = {
+  arguments?: Maybe<Array<TurnsSelectColumn>>;
+  distinct?: Maybe<Scalars['Boolean']>;
+  filter?: Maybe<TurnsBoolExp>;
+  predicate: IntComparisonExp;
+};
+
 export type TurnsAggregateFields = {
   avg?: Maybe<TurnsAvgFields>;
-  count?: Maybe<Scalars['Int']>;
+  count: Scalars['Int'];
   max?: Maybe<TurnsMaxFields>;
   min?: Maybe<TurnsMinFields>;
   stddev?: Maybe<TurnsStddevFields>;
@@ -2669,9 +3220,9 @@ export type TurnsAvgOrderBy = {
 };
 
 export type TurnsBoolExp = {
-  _and?: Maybe<Array<Maybe<TurnsBoolExp>>>;
+  _and?: Maybe<Array<TurnsBoolExp>>;
   _not?: Maybe<TurnsBoolExp>;
-  _or?: Maybe<Array<Maybe<TurnsBoolExp>>>;
+  _or?: Maybe<Array<TurnsBoolExp>>;
   completed_card_ids?: Maybe<JsonbComparisonExp>;
   created_at?: Maybe<TimestamptzComparisonExp>;
   ended_at?: Maybe<TimestamptzComparisonExp>;
@@ -2683,6 +3234,7 @@ export type TurnsBoolExp = {
   review_started_at?: Maybe<TimestamptzComparisonExp>;
   round_id?: Maybe<UuidComparisonExp>;
   scorings?: Maybe<TurnScoringsBoolExp>;
+  scorings_aggregate?: Maybe<TurnScoringsAggregateBoolExp>;
   seconds_per_turn_override?: Maybe<IntComparisonExp>;
   sequential_id?: Maybe<IntComparisonExp>;
   started_at?: Maybe<TimestamptzComparisonExp>;
@@ -2694,7 +3246,7 @@ export enum TurnsConstraint {
 }
 
 export type TurnsDeleteAtPathInput = {
-  completed_card_ids?: Maybe<Array<Maybe<Scalars['String']>>>;
+  completed_card_ids?: Maybe<Array<Scalars['String']>>;
 };
 
 export type TurnsDeleteElemInput = {
@@ -2886,6 +3438,26 @@ export type TurnsStddevSampOrderBy = {
   sequential_id?: Maybe<OrderBy>;
 };
 
+export type TurnsStreamCursorInput = {
+  initial_value: TurnsStreamCursorValueInput;
+  ordering?: Maybe<CursorOrdering>;
+};
+
+export type TurnsStreamCursorValueInput = {
+  completed_card_ids?: Maybe<Scalars['jsonb']>;
+  created_at?: Maybe<Scalars['timestamptz']>;
+  ended_at?: Maybe<Scalars['timestamptz']>;
+  game_id?: Maybe<Scalars['uuid']>;
+  id?: Maybe<Scalars['uuid']>;
+  player_id?: Maybe<Scalars['uuid']>;
+  review_started_at?: Maybe<Scalars['timestamptz']>;
+  round_id?: Maybe<Scalars['uuid']>;
+  seconds_per_turn_override?: Maybe<Scalars['Int']>;
+  sequential_id?: Maybe<Scalars['Int']>;
+  started_at?: Maybe<Scalars['timestamptz']>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
+};
+
 export type TurnsSumFields = {
   seconds_per_turn_override?: Maybe<Scalars['Int']>;
   sequential_id?: Maybe<Scalars['Int']>;
@@ -2910,6 +3482,17 @@ export enum TurnsUpdateColumn {
   StartedAt = 'started_at',
   UpdatedAt = 'updated_at'
 }
+
+export type TurnsUpdates = {
+  _append?: Maybe<TurnsAppendInput>;
+  _delete_at_path?: Maybe<TurnsDeleteAtPathInput>;
+  _delete_elem?: Maybe<TurnsDeleteElemInput>;
+  _delete_key?: Maybe<TurnsDeleteKeyInput>;
+  _inc?: Maybe<TurnsIncInput>;
+  _prepend?: Maybe<TurnsPrependInput>;
+  _set?: Maybe<TurnsSetInput>;
+  where: TurnsBoolExp;
+};
 
 export type TurnsVarPopFields = {
   seconds_per_turn_override?: Maybe<Scalars['Float']>;
@@ -2976,8 +3559,8 @@ export type CurrentGameSubscriptionVariables = {
 
 
 export type CurrentGameSubscription = { games: Array<(
-    Pick<Games, 'id' | 'join_code' | 'starting_letter' | 'seconds_per_turn' | 'num_entries_per_player' | 'allow_card_skips' | 'screen_cards' | 'card_play_style' | 'state'>
-    & { host?: Maybe<Pick<Players, 'id' | 'username'>>, rounds: Array<Pick<Rounds, 'id' | 'value'>>, cards: Array<Pick<Cards, 'id' | 'word' | 'player_id' | 'is_allowed'>>, players: Array<Pick<Players, 'id' | 'client_uuid' | 'username' | 'team' | 'team_sequence'>>, turns: Array<TurnFragment> }
+    Pick<Games, 'id' | 'join_code' | 'starting_letter' | 'seconds_per_turn' | 'num_entries_per_player' | 'num_ai_cards' | 'allow_card_skips' | 'screen_cards' | 'card_play_style' | 'state'>
+    & { host?: Maybe<Pick<Players, 'id' | 'username'>>, rounds: Array<Pick<Rounds, 'id' | 'value'>>, cards: Array<Pick<Cards, 'id' | 'word' | 'player_id' | 'is_allowed' | 'is_ai'>>, players: Array<Pick<Players, 'id' | 'client_uuid' | 'username' | 'team' | 'team_sequence'>>, turns: Array<TurnFragment> }
   )> };
 
 export type UpdateGameStateMutationVariables = {
@@ -3008,6 +3591,21 @@ export type RejectCardMutationVariables = {
 
 
 export type RejectCardMutation = { update_cards_by_pk?: Maybe<Pick<Cards, 'id' | 'is_allowed'>> };
+
+export type AiCardRatingsQueryVariables = {
+  gameId: Scalars['uuid'];
+};
+
+
+export type AiCardRatingsQuery = { ai_card_ratings: Array<Pick<AiCardRatings, 'card_id' | 'stars'>> };
+
+export type RateAiCardMutationVariables = {
+  cardId: Scalars['uuid'];
+  stars: Scalars['smallint'];
+};
+
+
+export type RateAiCardMutation = { insert_ai_card_ratings_one?: Maybe<Pick<AiCardRatings, 'card_id' | 'stars'>> };
 
 export type StartGameMutationVariables = {};
 
@@ -3042,7 +3640,7 @@ export type UpdateGameSettingsMutationVariables = {
 };
 
 
-export type UpdateGameSettingsMutation = { update_games_by_pk?: Maybe<Pick<Games, 'id' | 'join_code' | 'starting_letter' | 'seconds_per_turn' | 'num_entries_per_player' | 'allow_card_skips' | 'screen_cards' | 'card_play_style'>> };
+export type UpdateGameSettingsMutation = { update_games_by_pk?: Maybe<Pick<Games, 'id' | 'join_code' | 'starting_letter' | 'seconds_per_turn' | 'num_entries_per_player' | 'num_ai_cards' | 'allow_card_skips' | 'screen_cards' | 'card_play_style'>> };
 
 export type UpdatePlayerMutationVariables = {
   id: Scalars['uuid'];
@@ -3098,6 +3696,13 @@ export type LoadWordsMutation = { insert_cards?: Maybe<(
     Pick<CardsMutationResponse, 'affected_rows'>
     & { returning: Array<Pick<Cards, 'id'>> }
   )> };
+
+export type AddAiCardsMutationVariables = {
+  gameId: Scalars['String'];
+};
+
+
+export type AddAiCardsMutation = { addAiCards?: Maybe<Pick<AddAiCardsOutput, 'added' | 'source'>> };
 
 export type CreateTurnMutationVariables = {
   gameId: Scalars['uuid'];
@@ -3212,6 +3817,7 @@ export const CurrentGameDocument = gql`
     starting_letter
     seconds_per_turn
     num_entries_per_player
+    num_ai_cards
     allow_card_skips
     screen_cards
     card_play_style
@@ -3229,6 +3835,7 @@ export const CurrentGameDocument = gql`
       word
       player_id
       is_allowed
+      is_ai
     }
     players {
       id
@@ -3402,6 +4009,74 @@ export function useRejectCardMutation(baseOptions?: ApolloReactHooks.MutationHoo
 export type RejectCardMutationHookResult = ReturnType<typeof useRejectCardMutation>;
 export type RejectCardMutationResult = ApolloReactCommon.MutationResult<RejectCardMutation>;
 export type RejectCardMutationOptions = ApolloReactCommon.BaseMutationOptions<RejectCardMutation, RejectCardMutationVariables>;
+export const AiCardRatingsDocument = gql`
+    query AiCardRatings($gameId: uuid!) {
+  ai_card_ratings(where: {card: {game_id: {_eq: $gameId}}}) {
+    card_id
+    stars
+  }
+}
+    `;
+
+/**
+ * __useAiCardRatingsQuery__
+ *
+ * To run a query within a React component, call `useAiCardRatingsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useAiCardRatingsQuery` returns an object from Apollo Client that contains loading, error, and data properties 
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useAiCardRatingsQuery({
+ *   variables: {
+ *      gameId: // value for 'gameId'
+ *   },
+ * });
+ */
+export function useAiCardRatingsQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<AiCardRatingsQuery, AiCardRatingsQueryVariables>) {
+        return ApolloReactHooks.useQuery<AiCardRatingsQuery, AiCardRatingsQueryVariables>(AiCardRatingsDocument, baseOptions);
+      }
+export function useAiCardRatingsLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<AiCardRatingsQuery, AiCardRatingsQueryVariables>) {
+          return ApolloReactHooks.useLazyQuery<AiCardRatingsQuery, AiCardRatingsQueryVariables>(AiCardRatingsDocument, baseOptions);
+        }
+export type AiCardRatingsQueryHookResult = ReturnType<typeof useAiCardRatingsQuery>;
+export type AiCardRatingsLazyQueryHookResult = ReturnType<typeof useAiCardRatingsLazyQuery>;
+export type AiCardRatingsQueryResult = ApolloReactCommon.QueryResult<AiCardRatingsQuery, AiCardRatingsQueryVariables>;
+export const RateAiCardDocument = gql`
+    mutation RateAiCard($cardId: uuid!, $stars: smallint!) {
+  insert_ai_card_ratings_one(object: {card_id: $cardId, stars: $stars}, on_conflict: {constraint: ai_card_ratings_card_id_key, update_columns: [stars]}) {
+    card_id
+    stars
+  }
+}
+    `;
+export type RateAiCardMutationFn = ApolloReactCommon.MutationFunction<RateAiCardMutation, RateAiCardMutationVariables>;
+
+/**
+ * __useRateAiCardMutation__
+ *
+ * To run a mutation, you first call `useRateAiCardMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useRateAiCardMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [rateAiCardMutation, { data, loading, error }] = useRateAiCardMutation({
+ *   variables: {
+ *      cardId: // value for 'cardId'
+ *      stars: // value for 'stars'
+ *   },
+ * });
+ */
+export function useRateAiCardMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<RateAiCardMutation, RateAiCardMutationVariables>) {
+        return ApolloReactHooks.useMutation<RateAiCardMutation, RateAiCardMutationVariables>(RateAiCardDocument, baseOptions);
+      }
+export type RateAiCardMutationHookResult = ReturnType<typeof useRateAiCardMutation>;
+export type RateAiCardMutationResult = ApolloReactCommon.MutationResult<RateAiCardMutation>;
+export type RateAiCardMutationOptions = ApolloReactCommon.BaseMutationOptions<RateAiCardMutation, RateAiCardMutationVariables>;
 export const StartGameDocument = gql`
     mutation StartGame {
   insert_games_one(object: {}) {
@@ -3538,6 +4213,7 @@ export const UpdateGameSettingsDocument = gql`
     starting_letter
     seconds_per_turn
     num_entries_per_player
+    num_ai_cards
     allow_card_skips
     screen_cards
     card_play_style
@@ -3785,6 +4461,39 @@ export function useLoadWordsMutation(baseOptions?: ApolloReactHooks.MutationHook
 export type LoadWordsMutationHookResult = ReturnType<typeof useLoadWordsMutation>;
 export type LoadWordsMutationResult = ApolloReactCommon.MutationResult<LoadWordsMutation>;
 export type LoadWordsMutationOptions = ApolloReactCommon.BaseMutationOptions<LoadWordsMutation, LoadWordsMutationVariables>;
+export const AddAiCardsDocument = gql`
+    mutation AddAiCards($gameId: String!) {
+  addAiCards(gameId: $gameId) {
+    added
+    source
+  }
+}
+    `;
+export type AddAiCardsMutationFn = ApolloReactCommon.MutationFunction<AddAiCardsMutation, AddAiCardsMutationVariables>;
+
+/**
+ * __useAddAiCardsMutation__
+ *
+ * To run a mutation, you first call `useAddAiCardsMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useAddAiCardsMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [addAiCardsMutation, { data, loading, error }] = useAddAiCardsMutation({
+ *   variables: {
+ *      gameId: // value for 'gameId'
+ *   },
+ * });
+ */
+export function useAddAiCardsMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<AddAiCardsMutation, AddAiCardsMutationVariables>) {
+        return ApolloReactHooks.useMutation<AddAiCardsMutation, AddAiCardsMutationVariables>(AddAiCardsDocument, baseOptions);
+      }
+export type AddAiCardsMutationHookResult = ReturnType<typeof useAddAiCardsMutation>;
+export type AddAiCardsMutationResult = ApolloReactCommon.MutationResult<AddAiCardsMutation>;
+export type AddAiCardsMutationOptions = ApolloReactCommon.BaseMutationOptions<AddAiCardsMutation, AddAiCardsMutationVariables>;
 export const CreateTurnDocument = gql`
     mutation CreateTurn($gameId: uuid!, $playerId: uuid!, $roundId: uuid!) {
   insert_turns_one(object: {game_id: $gameId, player_id: $playerId, round_id: $roundId}) {

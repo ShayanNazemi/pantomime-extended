@@ -1,4 +1,10 @@
 actions:
+- name: addAiCards
+  definition:
+    kind: synchronous
+    handler: '{{ACTION_BASE_ENDPOINT}}/addAiCards'
+  permissions:
+  - role: player
 - name: joinGame
   definition:
     kind: synchronous
@@ -17,6 +23,7 @@ custom_types:
   enums: []
   input_objects: []
   objects:
+  - name: addAiCardsOutput
   - name: joinGameOutput
   - name: newGameOutput
   scalars: []

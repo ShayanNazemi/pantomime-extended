@@ -39,3 +39,30 @@ mutation BecomeHost($gameId: uuid!, $playerId: uuid!) {
     id
   }
 }
+
+query GameForAiCards($id: uuid!) {
+  games_by_pk(id: $id) {
+    id
+    host_id
+    state
+    num_ai_cards
+    starting_letter
+    cards {
+      word
+      is_ai
+    }
+  }
+}
+
+mutation InsertAiCards($cards: [cards_insert_input!]!) {
+  insert_cards(objects: $cards) {
+    affected_rows
+  }
+}
+
+query AiCardRatings {
+  ai_card_ratings(order_by: { updated_at: desc }, limit: 1000) {
+    word
+    stars
+  }
+}

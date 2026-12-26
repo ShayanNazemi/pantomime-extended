@@ -1,6 +1,6 @@
 import { CurrentGameContext } from "contexts/CurrentGame"
 import { GameCardPlayStyleEnum } from "generated/graphql"
-import { startCase } from "lodash"
+import { roundName } from "lib/rounds"
 import * as React from "react"
 import { useTranslation } from "react-i18next"
 
@@ -51,6 +51,17 @@ function SettingsSummary() {
       break
   }
 
+  if (currentGame.num_ai_cards) {
+    cardPlayStyle += ` ${t(
+      "settings.summary.aiCards",
+      "The AI will add {{ count }} mystery card.",
+      {
+        count: currentGame.num_ai_cards,
+        defaultValue_plural: "The AI will add {{ count }} mystery cards.",
+      }
+    )}`
+  }
+
   return (
     <>
       {cardPlayStyle}
@@ -62,8 +73,8 @@ function SettingsSummary() {
         {
           seconds: currentGame.seconds_per_turn,
           rounds: currentGame.rounds
-            .map((round) => startCase(round.value))
-            .join(", "),
+            .map((round) => roundName(t, round.value))
+            .join("، "),
         }
       )}{" "}
       {currentGame.allow_card_skips

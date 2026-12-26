@@ -2,7 +2,7 @@ import { Link, TextField } from "@material-ui/core"
 import { CurrentGameContext } from "contexts/CurrentGame"
 import { CurrentPlayerContext, PlayerRole } from "contexts/CurrentPlayer"
 import { useUpdateGameSettingsMutation } from "generated/graphql"
-import { debounce, sample } from "lodash"
+import { clamp, debounce, sample } from "lodash"
 import * as React from "react"
 import { useTranslation } from "react-i18next"
 
@@ -61,7 +61,7 @@ export function LetterInput(props: { value: string }) {
                 onClick={(e: React.MouseEvent<HTMLElement>) => {
                   e.preventDefault()
                   const randomLetter =
-                    sample(Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ")) || "A"
+                    sample(Array.from("ابپتجچحخدرزسشفقکگلمنوهی")) || "ا"
                   setTextFieldValue(randomLetter)
                   debouncedUpdateGameSettings(randomLetter)
                 }}
@@ -190,7 +190,60 @@ export function SubmissionsPerPlayerInput(props: { value: string }) {
           {t(
             "settings.cards.submissionsPerPlayer.helper",
             "Usually {{ range }} depending on group size",
-            { range: "4-6" }
+            { range: "4 تا 6" }
+          )}
+        </HelperText>
+      }
+      value={textFieldValue}
+      disabled={!canConfigureSettings}
+      onChange={({ target: { value } }) => {
+        setTextFieldValue(value)
+        debouncedUpdateGameSettings(value)
+      }}
+    />
+  )
+}
+
+// The database accepts 0 to 30.
+const MAX_AI_CARDS = 30
+const clampAiCards = (value: string) =>
+  clamp(Math.round(Number(value)) || 0, 0, MAX_AI_CARDS)
+
+export function AiCardsInput(props: { value: string }) {
+  const { t } = useTranslation()
+  const currentPlayer = React.useContext(CurrentPlayerContext)
+  const currentGame = React.useContext(CurrentGameContext)
+  const [updateGameSettings] = useUpdateGameSettingsMutation()
+  const [textFieldValue, setTextFieldValue] = React.useState(props.value)
+  const canConfigureSettings = currentPlayer.role === PlayerRole.Host
+
+  React.useEffect(() => {
+    setTextFieldValue(props.value)
+  }, [props.value])
+
+  const debouncedUpdateGameSettings = React.useRef(
+    debounce((value: string) => {
+      updateGameSettings({
+        variables: {
+          id: currentGame.id,
+          input: { num_ai_cards: clampAiCards(value) },
+        },
+      })
+    }, DEBOUNCE_SECONDS)
+  ).current
+
+  return (
+    <TextField
+      type="number"
+      label={t("settings.cards.aiCards.label", "Mystery cards")}
+      variant="outlined"
+      size="medium"
+      inputProps={{ min: 0, max: MAX_AI_CARDS }}
+      helperText={
+        <HelperText>
+          {t(
+            "settings.cards.aiCards.helper",
+            "The AI slips this many secret cards into the hat. Nobody knows them, not even the host. Zero means none."
           )}
         </HelperText>
       }

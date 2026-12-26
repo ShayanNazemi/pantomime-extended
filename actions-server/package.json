@@ -7,12 +7,12 @@
     "prettier": "prettier --config ../.prettierrc --check \"src/{,!(generated)/**/}*.{js,ts}\"",
     "lint": "yarn run prettier && tsc --noEmit",
     "build": "tsc",
+    "test": "node --test",
     "start": "node build/server.js",
     "start-debug": "nodemon --inspect",
     "gql-gen": "graphql-codegen --config codegen.js --require dotenv/config"
   },
   "dependencies": {
-    "@sentry/node": "5.15.5",
     "express": "4.16.4",
     "jsonwebtoken": "^8.5.1"
   },

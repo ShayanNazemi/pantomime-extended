@@ -1,5 +1,4 @@
 import { Box, Button, Grid } from "@material-ui/core"
-import { grey } from "@material-ui/core/colors"
 import PlayerArena from "components/PlayerArena"
 import { CurrentGameContext } from "contexts/CurrentGame"
 import { CurrentPlayerContext, PlayerRole } from "contexts/CurrentPlayer"
@@ -13,9 +12,11 @@ import {
 } from "generated/graphql"
 import { parseWordList } from "lib/cards"
 import { teamsWithSequence } from "lib/team"
+import { useDealAiCards } from "lib/useDealAiCards"
 import { filter, find, isEmpty, reject } from "lodash"
 import * as React from "react"
 import { Trans, useTranslation } from "react-i18next"
+import { muted } from "theme"
 
 function WaitingRoom(props: {
   cardPlayStyle: GameCardPlayStyleEnum
@@ -29,6 +30,8 @@ function WaitingRoom(props: {
   const [removePlayer] = useRemovePlayerMutation()
   const [loadWords] = useLoadWordsMutation()
   const [updateAllPlayers] = useUpdateAllPlayersMutation()
+  const dealAiCards = useDealAiCards()
+  const [starting, setStarting] = React.useState(false)
 
   const playersWithUsernames =
     reject(currentGame.players, (player) => isEmpty(player.username)) || []
@@ -54,16 +57,16 @@ function WaitingRoom(props: {
         ></PlayerArena>
         {currentPlayer.role === PlayerRole.Host && (
           <>
-            <Box mt={2} color={grey[600]}>
+            <Box mt={2} color={muted}>
               {t(
                 "lobby.hostHelper.removeHost",
                 "In case someone is switching devices or browsers, you can remove them as the host."
               )}
             </Box>
-            <Box my={2} color={grey[600]}>
+            <Box my={2} color={muted}>
               <Trans t={t} i18nKey="lobby.hostHelper.lateJoining">
-                <b>Once you start the game, new players cannot join.</b> We'll
-                add support for players joining late soon!
+                <b>Once you start the game, new players cannot join.</b> So wait
+                until everyone is here!
               </Trans>
             </Box>
           </>
@@ -73,6 +76,7 @@ function WaitingRoom(props: {
         {canSeeStartGameButton && (
           <Button
             onClick={async () => {
+              setStarting(true)
               await Promise.all(
                 playersWithoutUsernames.map((player) => {
                   return removePlayer({
@@ -99,6 +103,7 @@ function WaitingRoom(props: {
                     }),
                   },
                 })
+                await dealAiCards()
                 const players = teamsWithSequence(currentGame.players)
                 await updateAllPlayers({
                   variables: {
@@ -127,7 +132,7 @@ function WaitingRoom(props: {
                 })
               }
             }}
-            disabled={!canStartGame}
+            disabled={!canStartGame || starting}
             variant="contained"
             color="primary"
           >

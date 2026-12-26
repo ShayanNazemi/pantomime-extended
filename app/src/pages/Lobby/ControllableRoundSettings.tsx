@@ -20,11 +20,14 @@ import {
   useDeleteRoundMutation,
   useUpdateAllRoundsMutation,
 } from "generated/graphql"
-import { capitalize, lowerFirst, reject } from "lodash"
+import { roundName } from "lib/rounds"
+import { lowerFirst, reject } from "lodash"
 import * as React from "react"
+import { useTranslation } from "react-i18next"
 import { useOnClickOutside } from "lib/useOnClickOutside"
 
 function ControllableRoundSettings() {
+  const { t } = useTranslation()
   const currentGame = React.useContext(CurrentGameContext)
   const [updateAllRounds] = useUpdateAllRoundsMutation()
   const [deleteRound] = useDeleteRoundMutation()
@@ -109,7 +112,7 @@ function ControllableRoundSettings() {
                 </ListItemIcon>
                 <ListItemText>
                   <Box pl={2}>
-                    {index + 1}. {capitalize(round.value)}
+                    {index + 1}. {roundName(t, round.value)}
                   </Box>
                 </ListItemText>
                 <ListItemSecondaryAction>
@@ -144,7 +147,7 @@ function ControllableRoundSettings() {
             )
           })}
           <ListItem>
-            <ListItemText style={{ paddingLeft: "76px" }}>
+            <ListItemText style={{ paddingInlineStart: "76px" }}>
               {showAddRoundForm ? (
                 <TextField
                   value={addRoundValue}
@@ -160,7 +163,7 @@ function ControllableRoundSettings() {
                   }}
                 ></TextField>
               ) : (
-                <Box color="#fafafa">.</Box>
+                <Box>&nbsp;</Box>
               )}
             </ListItemText>
             <ListItemSecondaryAction>

@@ -1,10 +1,12 @@
 import { Box, ListItem, ListItemText } from "@material-ui/core"
 import RoundSettingsList from "components/RoundSettingsList"
 import { CurrentGameContext } from "contexts/CurrentGame"
-import { capitalize } from "lodash"
+import { roundName } from "lib/rounds"
 import * as React from "react"
+import { useTranslation } from "react-i18next"
 
 function RoundSettings() {
+  const { t } = useTranslation()
   const currentGame = React.useContext(CurrentGameContext)
 
   return (
@@ -14,7 +16,7 @@ function RoundSettings() {
           <ListItem key={round.id}>
             <ListItemText>
               <Box pl={2}>
-                {index + 1}. {capitalize(round.value)}
+                {index + 1}. {roundName(t, round.value)}
               </Box>
             </ListItemText>
           </ListItem>

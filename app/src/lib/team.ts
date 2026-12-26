@@ -1,5 +1,6 @@
 import { CurrentGameSubscription } from "generated/graphql"
 import { cloneDeep, filter, find, remove, shuffle } from "lodash"
+import { palette } from "theme"
 
 export enum Team {
   Red = "red",
@@ -7,8 +8,8 @@ export enum Team {
 }
 
 export const TeamColor = {
-  [Team.Red]: "#f50057",
-  [Team.Blue]: "#3f51b5",
+  [Team.Red]: palette.ruby,
+  [Team.Blue]: palette.turquoise,
 }
 
 function addTeamAndSequence(players: Players, team: Team) {

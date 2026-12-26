@@ -1,0 +1,19 @@
+query AiCardRatings($gameId: uuid!) {
+  ai_card_ratings(where: { card: { game_id: { _eq: $gameId } } }) {
+    card_id
+    stars
+  }
+}
+
+mutation RateAiCard($cardId: uuid!, $stars: smallint!) {
+  insert_ai_card_ratings_one(
+    object: { card_id: $cardId, stars: $stars }
+    on_conflict: {
+      constraint: ai_card_ratings_card_id_key
+      update_columns: [stars]
+    }
+  ) {
+    card_id
+    stars
+  }
+}

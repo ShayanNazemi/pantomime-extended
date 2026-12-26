@@ -1,4 +1,3 @@
-import { grey } from "@material-ui/core/colors"
 import FormControlLabel from "@material-ui/core/FormControlLabel"
 import Switch from "@material-ui/core/Switch"
 import { CurrentGameContext } from "contexts/CurrentGame"
@@ -6,6 +5,7 @@ import { CurrentPlayerContext, PlayerRole } from "contexts/CurrentPlayer"
 import { useUpdateGameSettingsMutation } from "generated/graphql"
 import * as React from "react"
 import { useTranslation } from "react-i18next"
+import { muted } from "theme"
 
 export default function AllowCardSkipsCheckbox(props: {
   value: boolean
@@ -41,7 +41,7 @@ export default function AllowCardSkipsCheckbox(props: {
         />
       }
       label={
-        <span style={{ color: grey[600] }}>
+        <span style={{ color: muted }}>
           {t("settings.turns.skipLabel", "Allow card skips during turn")}
         </span>
       }

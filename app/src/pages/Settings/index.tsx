@@ -8,7 +8,6 @@ import {
   Select,
   TextField,
 } from "@material-ui/core"
-import { green } from "@material-ui/core/colors"
 import PlayerChip from "components/PlayerChip"
 import { CurrentGameContext } from "contexts/CurrentGame"
 import { Players } from "generated/graphql"
@@ -18,6 +17,7 @@ import AllowCardSkipsCheckbox from "pages/Lobby/Inputs/AllowCardSkipsCheckbox"
 import * as React from "react"
 import Clipboard from "react-clipboard.js"
 import { Trans, useTranslation } from "react-i18next"
+import { palette } from "theme"
 
 function Settings() {
   const { t } = useTranslation()
@@ -99,6 +99,7 @@ function Settings() {
                 id="standard-read-only-input"
                 value={selectedPlayerUrl}
                 fullWidth
+                inputProps={{ className: "ltr-field" }}
                 InputProps={{
                   readOnly: true,
                 }}
@@ -114,7 +115,7 @@ function Settings() {
                   color="default"
                   style={
                     copyButtonClicked
-                      ? { backgroundColor: green[600], color: "#fff" }
+                      ? { backgroundColor: palette.success, color: palette.ink }
                       : {}
                   }
                   onClick={() => setCopyButtonClicked(true)}

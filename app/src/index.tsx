@@ -1,50 +1,50 @@
 import {
   Container,
-  createMuiTheme,
   CssBaseline,
+  jssPreset,
   makeStyles,
+  StylesProvider,
   ThemeProvider,
 } from "@material-ui/core"
-import * as Sentry from "@sentry/browser"
 import ApolloWrapper from "ApolloWrapper"
 import App from "App"
 import AuthWrapper from "AuthWrapper"
-import { FishbowlLoading } from "components/Fishbowl/FishbowlLoading"
+import { HatLoading } from "components/Hat/HatLoading"
+import "fonts.css"
 import "index.css"
+import { create } from "jss"
+import rtl from "jss-rtl"
 import React, { Suspense } from "react"
 import ReactDOM from "react-dom"
 import * as serviceWorker from "serviceWorker"
+import { theme, titleFont } from "theme"
 import "./i18n"
-
-if (process.env.NODE_ENV !== "development") {
-  Sentry.init({
-    dsn:
-      "https://d142f9cb081e4dbe9f14316996496044@o392843.ingest.sentry.io/5241100",
-    environment: process.env.NODE_ENV,
-  })
-}
 
 export const useTitleStyle = makeStyles({
   title: {
-    fontFamily: "Playfair Display, serif",
+    fontFamily: titleFont,
+    fontWeight: 600,
   },
 })
 
-const theme = createMuiTheme({})
+// Mirrors margins, paddings and positions for right-to-left.
+const jss = create({ plugins: [...jssPreset().plugins, rtl()] })
 
 ReactDOM.render(
   <React.StrictMode>
     <AuthWrapper>
       <ApolloWrapper>
-        <ThemeProvider theme={theme}>
-          <CssBaseline>
-            <Container maxWidth="sm" style={{ marginTop: "30px" }}>
-              <Suspense fallback={<FishbowlLoading />}>
-                <App />
-              </Suspense>
-            </Container>
-          </CssBaseline>
-        </ThemeProvider>
+        <StylesProvider jss={jss}>
+          <ThemeProvider theme={theme}>
+            <CssBaseline>
+              <Container maxWidth="sm" style={{ marginTop: "30px" }}>
+                <Suspense fallback={<HatLoading />}>
+                  <App />
+                </Suspense>
+              </Container>
+            </CssBaseline>
+          </ThemeProvider>
+        </StylesProvider>
       </ApolloWrapper>
     </AuthWrapper>
   </React.StrictMode>,

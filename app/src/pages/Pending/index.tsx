@@ -33,7 +33,7 @@ function Pending(props: { joinCode: string }) {
           alignItems="center"
         >
           <Box pr={2}>
-            {t("pending.settingsButtonExample", "It looks like this")} →{" "}
+            {t("pending.settingsButtonExample", "It looks like this")} ←{" "}
           </Box>
           <Box>
             <Fab size="small" disabled={true}>

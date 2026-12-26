@@ -58,7 +58,7 @@ const handler = async (req: Request, res: Response) => {
     const tokenContents = {
       sub: playerId.toString(),
       iat: Date.now() / 1000,
-      iss: "https://fishbowl-game.com/",
+      iss: "pantomime-extended",
       "https://hasura.io/jwt/claims": {
         "x-hasura-allowed-roles": ["player", "anonymous"],
         "x-hasura-user-id": playerId.toString(),

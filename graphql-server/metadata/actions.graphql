@@ -1,4 +1,11 @@
 type Mutation {
+  addAiCards (
+    gameId: String!
+  ): addAiCardsOutput
+}
+
+
+type Mutation {
   joinGame (
     gameId: String!
     clientUuid: String!
@@ -12,6 +19,11 @@ type Mutation {
 
 
 
+
+type addAiCardsOutput {
+  added : Int!
+  source : String!
+}
 
 type joinGameOutput {
   id : String!

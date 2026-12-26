@@ -1,13 +1,55 @@
 body {
   margin: 0;
-  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: Roboto, sans-serif, source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* The stage: a spotlight from above, and curtain folds that fade out towards
+   the middle so they never sit behind the text. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+body::before {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(122, 28, 52, 0.55) 0,
+    rgba(58, 14, 28, 0.55) 26px,
+    rgba(20, 6, 12, 0.6) 46px,
+    rgba(122, 28, 52, 0.55) 72px
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 0,
+    transparent max(6%, calc(50% - 330px)),
+    transparent min(94%, calc(50% + 330px)),
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    #000 0,
+    transparent max(6%, calc(50% - 330px)),
+    transparent min(94%, calc(50% + 330px)),
+    #000 100%
+  );
+}
+body::after {
+  background: radial-gradient(
+    ellipse 420px 70vh at 50% -8%,
+    rgba(232, 180, 90, 0.26),
+    rgba(232, 180, 90, 0.07) 55%,
+    transparent 78%
+  );
+}
+
+/* Links and codes read left to right, with ordinary digits. */
+input.ltr-field {
+  direction: ltr;
+  text-align: left;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
 }

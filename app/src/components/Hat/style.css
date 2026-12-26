@@ -1,0 +1,34 @@
+.hat {
+  display: block;
+  width: 260px;
+  max-width: 70vw;
+  margin: auto;
+  overflow: visible;
+}
+
+.hat-card {
+  animation: hatCard 6s ease-in-out infinite;
+}
+.hat-card-2 {
+  animation-delay: -2s;
+}
+.hat-card-3 {
+  animation-delay: -4s;
+}
+
+@keyframes hatCard {
+  0%,
+  100% {
+    transform: translateY(96px);
+  }
+  45%,
+  60% {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hat-card {
+    animation: none;
+  }
+}

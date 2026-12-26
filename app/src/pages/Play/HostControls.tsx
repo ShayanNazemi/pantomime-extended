@@ -1,5 +1,4 @@
 import { Box, Button, Divider, Grid, Typography } from "@material-ui/core"
-import { grey } from "@material-ui/core/colors"
 import PlayerChip from "components/PlayerChip"
 import { CurrentGameContext } from "contexts/CurrentGame"
 import {
@@ -10,6 +9,7 @@ import { useTitleStyle } from "index"
 import { nextPlayerForNextTeam, nextPlayerForSameTeam } from "lib/turn"
 import * as React from "react"
 import { Trans, useTranslation } from "react-i18next"
+import { muted } from "theme"
 
 function HostControls(props: {
   activeTurn: CurrentGameSubscription["games"][0]["turns"][0]
@@ -45,7 +45,7 @@ function HostControls(props: {
           style={{
             width: 150,
             height: 1,
-            backgroundColor: grey[600],
+            backgroundColor: muted,
           }}
         ></Divider>
       </Grid>
@@ -60,10 +60,13 @@ function HostControls(props: {
                   window.confirm(
                     t(
                       "hostControls.skipPlayer.confirmation",
-                      "Are you sure you want to skip {{ activePlayerName }} (team {{ activePlayerTeam }})? {{ nextPlayerName }} from the same team would go instead.",
+                      "Are you sure you want to skip {{ activePlayerName }} ({{ activePlayerTeam }})? {{ nextPlayerName }} from the same team would go instead.",
                       {
                         activePlayerName: props.activePlayer.username,
-                        activePlayerTeam: props.activePlayer.team,
+                        activePlayerTeam: t(
+                          `teams.teamName.${props.activePlayer.team}`,
+                          `Team ${props.activePlayer.team}`
+                        ),
                         nextPlayerName: nextPlayerActiveTeam.username,
                       }
                     )
@@ -106,10 +109,13 @@ function HostControls(props: {
                   window.confirm(
                     t(
                       "hostControls.skipTeam.confirmation",
-                      "Are you sure you want to skip {{ activePlayerName }} (team {{ activePlayerTeam }})? {{ nextPlayerName }} from the other team would go next.",
+                      "Are you sure you want to skip {{ activePlayerName }} ({{ activePlayerTeam }})? {{ nextPlayerName }} from the other team would go next.",
                       {
                         activePlayerName: props.activePlayer.username,
-                        activePlayerTeam: props.activePlayer.team,
+                        activePlayerTeam: t(
+                          `teams.teamName.${props.activePlayer.team}`,
+                          `Team ${props.activePlayer.team}`
+                        ),
                         nextPlayerName: nextPlayerNextTeam.username,
                       }
                     )

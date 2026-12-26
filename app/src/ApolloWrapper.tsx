@@ -12,9 +12,14 @@ import {
 } from "contexts/CurrentAuth"
 import * as React from "react"
 
+// When the app runs on this computer and a phone opens it by IP address,
+// "localhost" would mean the phone, so use the address the page came from.
+const endpoint = (url = "") =>
+  url.replace("//localhost:", `//${window.location.hostname}:`)
+
 const createApolloClient = (jwtToken: CurrentAuthContextType["jwtToken"]) => {
   const httpLink = new HttpLink({
-    uri: process.env.REACT_APP_FISHBOWL_GRAPHQL_ENDPOINT,
+    uri: endpoint(process.env.REACT_APP_FISHBOWL_GRAPHQL_ENDPOINT),
     credentials: "include",
     headers: jwtToken
       ? {
@@ -25,7 +30,7 @@ const createApolloClient = (jwtToken: CurrentAuthContextType["jwtToken"]) => {
   })
 
   const wsLink = new WebSocketLink({
-    uri: process.env.REACT_APP_FISHBOWL_WS_GRAPHQL_ENDPOINT || "",
+    uri: endpoint(process.env.REACT_APP_FISHBOWL_WS_GRAPHQL_ENDPOINT),
     options: {
       lazy: true,
       reconnect: true,

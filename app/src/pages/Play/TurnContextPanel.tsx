@@ -19,7 +19,7 @@ function CardsLeftItem() {
   const numCardsLeft = drawableCards(currentGame.turns, currentGame.cards)
     .length
   return (
-    <Box pl={2} pr={2}>
+    <Box pl={2} pr={2} textAlign="center">
       <Box style={{ fontSize: "24px", lineHeight: "0.9" }}>{numCardsLeft}</Box>
       <Box>{t("play.turnContext.cards", "cards")}</Box>
     </Box>
@@ -31,7 +31,7 @@ function ScoreCardItem() {
   const currentGame = React.useContext(CurrentGameContext)
 
   return (
-    <Box pl={2} pr={2}>
+    <Box pl={2} pr={2} textAlign="center">
       <Box style={{ fontSize: "24px", lineHeight: "0.9" }}>
         {
           <span style={{ color: TeamColor[Team.Red] }}>
@@ -53,7 +53,7 @@ function ScoreCardItem() {
 function CountdownTimerItem(props: { secondsLeft: number }) {
   const { t } = useTranslation()
   return (
-    <Box pl={2} pr={2}>
+    <Box pl={2} pr={2} textAlign="center">
       <Box style={{ fontSize: "24px", lineHeight: "0.9" }}>
         {props.secondsLeft}
       </Box>

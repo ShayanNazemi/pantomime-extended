@@ -2,11 +2,13 @@ import { Button, Grid } from "@material-ui/core"
 import { CurrentGameContext } from "contexts/CurrentGame"
 import { CurrentPlayerContext } from "contexts/CurrentPlayer"
 import { useSubmitCardsMutation } from "generated/graphql"
-import { cloneDeep, filter, startCase } from "lodash"
+import { roundName } from "lib/rounds"
+import { cloneDeep, filter } from "lodash"
 import { Title } from "pages/CardSubmission"
 import SubmissionCard from "pages/CardSubmission/SubmissionCard"
 import * as React from "react"
 import { Trans, useTranslation } from "react-i18next"
+import { muted } from "theme"
 
 function SubmissionForm(props: { onSubmit: () => void }) {
   const { t } = useTranslation()
@@ -60,11 +62,11 @@ function SubmissionForm(props: { onSubmit: () => void }) {
       <Grid item>
         {t(
           "cardSubmission.description",
-          'These cards will be put into the "fishbowl," and drawn randomly in rounds of {{ rounds }}. They can be words, familiar phrases, or inside jokes!',
+          "These cards will be put into the hat and drawn randomly in rounds of {{ rounds }}. They can be words, familiar phrases, or inside jokes!",
           {
             rounds: currentGame.rounds
-              .map((round) => startCase(round.value))
-              .join(", "),
+              .map((round) => roundName(t, round.value))
+              .join("، "),
           }
         )}
       </Grid>
@@ -76,6 +78,19 @@ function SubmissionForm(props: { onSubmit: () => void }) {
             <b>{{ letter: currentGame.starting_letter.toLocaleUpperCase() }}</b>
             .
           </Trans>
+        </Grid>
+      )}
+
+      {!!currentGame.num_ai_cards && (
+        <Grid item style={{ color: muted }}>
+          {t(
+            "settings.summary.aiCards",
+            "The AI will add {{ count }} mystery card.",
+            {
+              count: currentGame.num_ai_cards,
+              defaultValue_plural: "The AI will add {{ count }} mystery cards.",
+            }
+          )}
         </Grid>
       )}
 

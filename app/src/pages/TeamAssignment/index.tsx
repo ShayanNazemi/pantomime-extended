@@ -1,5 +1,4 @@
 import { Box, Button, Grid, Link, Typography } from "@material-ui/core"
-import grey from "@material-ui/core/colors/grey"
 import PlayerArena from "components/PlayerArena"
 import { CurrentGameContext } from "contexts/CurrentGame"
 import { CurrentPlayerContext, PlayerRole } from "contexts/CurrentPlayer"
@@ -15,6 +14,7 @@ import { filter } from "lodash"
 import { Title } from "pages/CardSubmission"
 import * as React from "react"
 import { Trans, useTranslation } from "react-i18next"
+import { muted, palette } from "theme"
 
 function TeamAssignment() {
   const { t } = useTranslation()
@@ -38,6 +38,8 @@ function TeamAssignment() {
     (player) => player.team === otherTeamColor
   )
 
+  const numAiCards = filter(currentGame.cards, "is_ai").length
+
   return (
     <Grid container direction="column" spacing={2}>
       <Grid item style={{ textAlign: "center" }}>
@@ -47,7 +49,7 @@ function TeamAssignment() {
       <Grid
         item
         style={{
-          textAlign: "left",
+          textAlign: "start",
         }}
         container
         direction="column"
@@ -61,7 +63,7 @@ function TeamAssignment() {
               ).toLocaleUpperCase()}
             </Typography>
           </Grid>
-          <Grid item style={{ color: grey[600], fontStyle: "italic" }}>
+          <Grid item style={{ color: muted, fontStyle: "italic" }}>
             {t("teams.teamName.yourSubtitle", "(your team)")}
           </Grid>
         </Grid>
@@ -78,10 +80,7 @@ function TeamAssignment() {
         </Typography>
       </Grid>
 
-      <Grid
-        item
-        style={{ textAlign: "right", color: TeamColor[otherTeamColor] }}
-      >
+      <Grid item style={{ textAlign: "end", color: TeamColor[otherTeamColor] }}>
         <Typography variant="h6">
           {t(
             `teams.teamName.${otherTeamColor}`,
@@ -93,6 +92,16 @@ function TeamAssignment() {
           hostCanSwitchTeams={currentPlayer.role === PlayerRole.Host}
         ></PlayerArena>
       </Grid>
+
+      {numAiCards > 0 && (
+        <Grid item style={{ textAlign: "center", color: palette.candle }}>
+          {t("aiCards.inHat", "There is {{ count }} mystery card in the hat.", {
+            count: numAiCards,
+            defaultValue_plural:
+              "There are {{ count }} mystery cards in the hat.",
+          })}
+        </Grid>
+      )}
 
       {currentPlayer.role === PlayerRole.Participant && (
         <Grid item>

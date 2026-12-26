@@ -6,6 +6,8 @@ import PlayerChip from "./PlayerChip"
 const useStyles = makeStyles((theme) => ({
   root: {
     display: "inline-flex",
+    flexWrap: "wrap",
+    verticalAlign: "middle",
     listStyleType: "none",
     margin: 0,
     padding: 0,

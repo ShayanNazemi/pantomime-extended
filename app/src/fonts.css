@@ -1,0 +1,32 @@
+/* Bundled with the app, so nothing is loaded from Google Fonts.
+   "FD" is the Vazirmatn build that draws 0-9 as Persian digits. */
+@font-face {
+  font-family: "Vazirmatn FD";
+  src: url("~vazirmatn/misc/Farsi-Digits/fonts/webfonts/Vazirmatn-FD-Regular.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn FD";
+  src: url("~vazirmatn/misc/Farsi-Digits/fonts/webfonts/Vazirmatn-FD-SemiBold.woff2")
+    format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Markazi Text";
+  src: url("~@fontsource/markazi-text/files/markazi-text-arabic-600-normal.woff2")
+    format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  /* The arabic file has no Latin letters or Persian-shaped 0-9. */
+  unicode-range: U+0600-06FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  src: url("~@fontsource/noto-nastaliq-urdu/files/noto-nastaliq-urdu-arabic-700-normal.woff2")
+    format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}

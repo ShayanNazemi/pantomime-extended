@@ -1,15 +1,12 @@
 import { Box, Divider, Grid, Typography } from "@material-ui/core"
-import { grey } from "@material-ui/core/colors"
 import { CurrentGameContext } from "contexts/CurrentGame"
 import { CurrentPlayerContext, PlayerRole } from "contexts/CurrentPlayer"
 import { useStartReviewMutation } from "generated/graphql"
 import { useTitleStyle } from "index"
 import { currentPlayerTeam, Team, TeamColor } from "lib/team"
 import { ActiveTurnPlayState, drawableCards } from "lib/turn"
-import { capitalize, filter, flatMap, last } from "lodash"
-import GameRoundInstructionCard, {
-  GameRound,
-} from "pages/Play/GameRoundInstructionCard"
+import { filter, flatMap, last } from "lodash"
+import GameRoundInstructionCard from "pages/Play/GameRoundInstructionCard"
 import HostControls from "pages/Play/HostControls"
 import NoMoreRounds from "pages/Play/NoMoreRounds"
 import { OtherTeamContent, YourTeamTurnContent } from "pages/Play/TeamContent"
@@ -19,6 +16,7 @@ import * as React from "react"
 import { useTranslation } from "react-i18next"
 import { playStateFromTurn } from "./functions"
 import useSecondsLeft from "./useSecondsLeft"
+import { muted } from "theme"
 
 function Play() {
   const { t } = useTranslation()
@@ -89,13 +87,7 @@ function Play() {
   let roundMarker = numCompletedCards / totalNumCards
   let round = ""
   if (roundMarkers.includes(roundMarker)) {
-    const value = capitalize(currentGame.rounds[roundMarker].value)
-    round = GameRound[value as GameRound]
-    if (round) {
-      round = t(`howToPlay.round.${round.toLowerCase()}.name`, round)
-    } else {
-      round = value
-    }
+    round = currentGame.rounds[roundMarker].value
   }
 
   const yourTurn = activePlayer.id === currentPlayer.id
@@ -164,7 +156,7 @@ function Play() {
             backgroundColor:
               TeamColor[
                 currentPlayerTeam(currentPlayer.id, currentGame.players) as Team
-              ] || grey[600],
+              ] || muted,
           }}
         />
       </Grid>

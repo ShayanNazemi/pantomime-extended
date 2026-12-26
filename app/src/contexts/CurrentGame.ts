@@ -16,5 +16,6 @@ export const CurrentGameContext = createContext<CurrentGameContextType>({
   turns: [],
   allow_card_skips: true,
   screen_cards: false,
+  num_ai_cards: 0,
   card_play_style: GameCardPlayStyleEnum.PlayersSubmitWords,
 })

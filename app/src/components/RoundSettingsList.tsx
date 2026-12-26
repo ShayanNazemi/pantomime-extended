@@ -1,6 +1,6 @@
 import { List } from "@material-ui/core"
-import { grey } from "@material-ui/core/colors"
 import * as React from "react"
+import { muted } from "theme"
 
 function RoundSettingsList(props: { children: React.ReactNode }) {
   return (
@@ -8,9 +8,9 @@ function RoundSettingsList(props: { children: React.ReactNode }) {
       style={{
         borderWidth: 1,
         borderStyle: "solid",
-        borderColor: "rgba(0, 0, 0, 0.23)",
+        borderColor: "rgba(243, 233, 216, 0.3)",
         borderRadius: 4,
-        color: grey[600],
+        color: muted,
       }}
     >
       {props.children}

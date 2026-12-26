@@ -1,5 +1,5 @@
 import { Box, Button, Divider, Grid, Link, Typography } from "@material-ui/core"
-import Fishbowl from "components/Fishbowl"
+import Hat from "components/Hat"
 import { CurrentAuthContext } from "contexts/CurrentAuth"
 import { clientUuid } from "contexts/CurrentPlayer"
 import {
@@ -13,7 +13,15 @@ import HowToPlay from "pages/Home/HowToPlay"
 import Join from "pages/Home/Join"
 import * as React from "react"
 import { Trans, useTranslation } from "react-i18next"
-import { LanguagePicker } from "./LanguagePicker"
+import { palette, wordmarkFont } from "theme"
+
+const wordmarkStyle = {
+  color: palette.candle,
+  fontFamily: wordmarkFont,
+  fontSize: "clamp(2.2rem, 11vw, 3.6rem)",
+  // Nastaliq letters climb well above and below the line
+  lineHeight: 2.3,
+}
 
 enum PlayerState {
   Joining = 1,
@@ -38,9 +46,9 @@ function Home() {
 
   return (
     <>
-      <Grid container spacing={5} alignItems="center" direction="column">
+      <Grid container spacing={4} alignItems="center" direction="column">
         <Grid item>
-          <Typography variant="h2" className={titleClasses.title}>
+          <Typography variant="h1" align="center" style={wordmarkStyle}>
             {t("title", "Fishbowl")}
           </Typography>
         </Grid>
@@ -51,8 +59,9 @@ function Home() {
             <>
               {gameId && <HostRedirect gameId={gameId} />}
               <Button
-                style={{ marginRight: "10px" }}
-                variant="outlined"
+                style={{ marginInlineEnd: "10px" }}
+                variant="contained"
+                color="primary"
                 size="large"
                 onClick={async () => {
                   setPlayerState(PlayerState.Hosting)
@@ -107,7 +116,7 @@ function Home() {
         </Grid>
         <Grid item>
           <Box pt={2}>
-            <Fishbowl></Fishbowl>
+            <Hat></Hat>
           </Box>
         </Grid>
         <Grid item>
@@ -118,7 +127,7 @@ function Home() {
             <Box pt={1}>
               {t(
                 "home.whatIsIt.content",
-                "Fishbowl is a virtual version of a fun (and mostly hilarious) guessing game, designed for any group of all ages! You'll need at least 4 to play, but it only gets more fun with more players. Hop on a video call, and play through rounds of Taboo, Charades, and Password."
+                "Fishbowl is a virtual version of a fun (and mostly hilarious) guessing game, designed for any group of all ages! You'll need at least 4 to play, but it only gets more fun with more players. Hop on a video call, and play through rounds of Taboo, Password, and Charades."
               )}
             </Box>
           </Box>
@@ -129,39 +138,19 @@ function Home() {
           </Box>
         </Grid>
       </Grid>
-      <Box pt={4}>
-        <LanguagePicker />
-      </Box>
       <Box pt={4} pb={2}>
         <Divider variant="middle"></Divider>
       </Box>
       <Box textAlign="center" pb={4} px={1}>
-        <p>
-          <Trans t={t} i18nKey="home.footer1">
-            {"Free, "}
+        <Typography variant="body2" color="textSecondary">
+          <Trans t={t} i18nKey="home.footer">
+            {"Free and open source, based on "}
             <Link href="https://github.com/avimoondra/fishbowl" target="_blank">
-              open source
+              Fishbowl
             </Link>
-            {", and made with "}
-            <span style={{ color: "red" }}>{{ heartIcon: "♥" }}</span>
+            {" by Avinash Moondra"}
           </Trans>
-        </p>
-        <p>
-          <Trans t={t} i18nKey="home.footer2">
-            {"If you had fun, consider "}
-            <Link
-              target="_blank"
-              href="https://www.buymeacoffee.com/fishbowlgame"
-            >
-              buying us a coffee
-            </Link>
-            {" or "}
-            <Link href="https://forms.gle/L9qWMsnAUghXqqxE9" target="_blank">
-              sharing any feedback
-            </Link>
-            !
-          </Trans>
-        </p>
+        </Typography>
       </Box>
     </>
   )

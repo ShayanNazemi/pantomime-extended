@@ -1,4 +1,3 @@
-import { grey } from "@material-ui/core/colors"
 import FormControlLabel from "@material-ui/core/FormControlLabel"
 import Switch from "@material-ui/core/Switch"
 import { CurrentGameContext } from "contexts/CurrentGame"
@@ -6,6 +5,7 @@ import { CurrentPlayerContext, PlayerRole } from "contexts/CurrentPlayer"
 import { useUpdateGameSettingsMutation } from "generated/graphql"
 import * as React from "react"
 import { useTranslation } from "react-i18next"
+import { muted } from "theme"
 
 export default function ScreenCardsCheckbox(props: {
   value: boolean
@@ -42,10 +42,10 @@ export default function ScreenCardsCheckbox(props: {
       }
       label={
         <div>
-          <span style={{ color: grey[600] }}>
+          <span style={{ color: muted }}>
             {t("settings.cards.screen.label", "Allow host to screen cards")}
           </span>
-          <div style={{ fontSize: "12px", color: grey[600] }}>
+          <div style={{ fontSize: "12px", color: muted }}>
             {t("settings.cards.screen.helper", "e.g. for profanity")}
           </div>
         </div>

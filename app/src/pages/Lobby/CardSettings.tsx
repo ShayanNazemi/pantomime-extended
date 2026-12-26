@@ -7,15 +7,19 @@ import {
   RadioGroup,
   TextField,
 } from "@material-ui/core"
-import { grey } from "@material-ui/core/colors"
 import { CurrentGameContext } from "contexts/CurrentGame"
 import { CurrentPlayerContext, PlayerRole } from "contexts/CurrentPlayer"
 import { GameCardPlayStyleEnum } from "generated/graphql"
 import { parseWordList } from "lib/cards"
-import { LetterInput, SubmissionsPerPlayerInput } from "pages/Lobby/Inputs"
+import {
+  AiCardsInput,
+  LetterInput,
+  SubmissionsPerPlayerInput,
+} from "pages/Lobby/Inputs"
 import ScreenCardsCheckbox from "pages/Lobby/Inputs/ScreenCardsCheckbox"
 import * as React from "react"
 import { useTranslation } from "react-i18next"
+import { muted } from "theme"
 
 function CardSettings(props: {
   cardPlayStyle: GameCardPlayStyleEnum
@@ -100,7 +104,7 @@ function CardSettings(props: {
               display="flex"
               flexDirection="row-reverse"
               pt={0.5}
-              color={grey[600]}
+              color={muted}
             >
               {t("settings.cards.words.helper", "{{ count }} word detected", {
                 count: wordListLength,
@@ -109,6 +113,9 @@ function CardSettings(props: {
             </Box>
           </Grid>
         )}
+      <Grid item>
+        <AiCardsInput value={String(currentGame.num_ai_cards)} />
+      </Grid>
     </>
   )
 }

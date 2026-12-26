@@ -6,7 +6,6 @@ import {
   Grid,
   Typography,
 } from "@material-ui/core"
-import { grey } from "@material-ui/core/colors"
 import ExpandMoreIcon from "@material-ui/icons/ExpandMore"
 import { CurrentGameContext } from "contexts/CurrentGame"
 import { CurrentPlayerContext, PlayerRole } from "contexts/CurrentPlayer"
@@ -20,6 +19,7 @@ import RoundSettings from "pages/Lobby/RoundSettings"
 import SettingsSummary from "pages/Lobby/SettingsSummary"
 import * as React from "react"
 import { useTranslation } from "react-i18next"
+import { muted } from "theme"
 
 function SettingsSection(props: {
   cardPlayStyle: GameCardPlayStyleEnum
@@ -38,6 +38,7 @@ function SettingsSection(props: {
       style={{
         boxShadow: "none",
         background: "none",
+        border: "none",
       }}
       expanded={expanded}
     >
@@ -55,7 +56,7 @@ function SettingsSection(props: {
             {t("settings.heading", "Settings")}
           </Typography>
           {!expanded && (
-            <Box mt={2} pr={4} style={{ color: grey[600] }}>
+            <Box mt={2} pr={4} style={{ color: muted }}>
               <SettingsSummary></SettingsSummary>
             </Box>
           )}
@@ -66,7 +67,7 @@ function SettingsSection(props: {
           <Grid container spacing={2} direction="column">
             <Grid item>
               {currentPlayer.role === PlayerRole.Participant && (
-                <div style={{ color: grey[600] }}>
+                <div style={{ color: muted }}>
                   {t(
                     "settings.playerClarification",
                     "(Only your host can set these)"
@@ -100,11 +101,11 @@ function SettingsSection(props: {
               <Typography variant="h6" className={titleClasses.title}>
                 {t("settings.rounds.heading", "Rounds")}
               </Typography>
-              <Box pl={2} pt={1} fontSize="0.75rem" color={grey[600]}>
+              <Box pl={2} pt={1} fontSize="0.75rem" color={muted}>
                 {currentPlayer.role === PlayerRole.Host &&
                   t(
                     "settings.rounds.description",
-                    "You can add, remove, or reorder rounds. By default, cards submitted will be re-used across rounds of Taboo, Charades, and Password."
+                    "You can add, remove, or reorder rounds. By default, cards submitted will be re-used across rounds of Taboo, Password, and Charades."
                   )}
               </Box>
             </Grid>
