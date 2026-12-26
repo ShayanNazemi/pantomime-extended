@@ -1,5 +1,6 @@
 import GameRoutes from "components/GameRoutes"
 import Layout from "components/Layout"
+import { basePath } from "lib/siteUrl"
 import Home from "pages/Home"
 import Pending from "pages/Pending"
 import * as React from "react"
@@ -8,7 +9,7 @@ import routes from "./routes"
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basePath}>
       <Layout>
         <Switch>
           <Route exact path={routes.root} component={Home} />

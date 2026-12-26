@@ -232,15 +232,6 @@
     using:
       foreign_key_constraint_on: game_id
   insert_permissions:
-  - role: anonymous
-    permission:
-      check:
-        game:
-          state:
-            _eq: lobby
-      columns:
-      - client_uuid
-      - game_id
   - role: player
     permission:
       check:
@@ -256,13 +247,6 @@
       - team_sequence
       - username
   select_permissions:
-  - role: anonymous
-    permission:
-      columns:
-      - client_uuid
-      - game_id
-      - id
-      filter: {}
   - role: player
     permission:
       columns:

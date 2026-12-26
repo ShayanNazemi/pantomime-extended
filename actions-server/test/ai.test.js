@@ -2,6 +2,7 @@
 require("ts-node").register({ transpileOnly: true })
 const assert = require("node:assert")
 const { afterEach, test } = require("node:test")
+const { takeAiRequest } = require("../src/ai/dailyLimit")
 const { generateWords } = require("../src/ai/generateWords")
 const { buildPrompt, NO_EXAMPLES } = require("../src/ai/prompt")
 const { fetchRatedWords, sortRatings } = require("../src/ai/ratings")
@@ -13,6 +14,7 @@ afterEach(() => {
   global.fetch = realFetch
   Object.assign(console, realLog)
   delete process.env.AI_API_KEY
+  delete process.env.AI_DAILY_LIMIT
 })
 
 // Pretends to be the AI. Returns the prompts it was sent.
@@ -111,6 +113,21 @@ test("if the AI fails, the built-in list is used, without 1-star words", async (
   assert.strictEqual(source, "fallback")
   assert.ok(words.includes("زرافه"))
   assert.ok(!words.includes("پنگوئن"))
+})
+
+test("after the daily limit the AI isn't called, until the next day", async () => {
+  console.warn = () => {}
+  const prompts = fakeAi('["کوه", "پل"]')
+  process.env.AI_DAILY_LIMIT = "0"
+  const { source } = await generateWords({ count: 1, taken: [] })
+  assert.strictEqual(source, "fallback")
+  assert.strictEqual(prompts.length, 0)
+
+  process.env.AI_DAILY_LIMIT = "2"
+  const take = (date) => takeAiRequest(new Date(date))
+  const today = ["2030-01-01", "2030-01-01", "2030-01-01"].map(take)
+  assert.deepStrictEqual(today, [true, true, false])
+  assert.strictEqual(take("2030-01-02"), true)
 })
 
 test("if ratings can't be read, the game goes on without them", async () => {

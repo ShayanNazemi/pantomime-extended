@@ -1,4 +1,5 @@
 import "cross-fetch/polyfill"
+import { takeAiRequest } from "./dailyLimit"
 import { FALLBACK_WORDS } from "./fallbackWords"
 import { buildPrompt, NO_EXAMPLES } from "./prompt"
 import { sampleSize } from "./random"
@@ -88,14 +89,16 @@ export async function generateWords(
   const { count, taken, startingLetter } = options
   let words: string[] = []
 
-  if (process.env.AI_API_KEY) {
+  if (!process.env.AI_API_KEY) {
+    console.warn("AI_API_KEY is not set; using the built-in word list")
+  } else if (!takeAiRequest()) {
+    console.warn("AI_DAILY_LIMIT reached; using the built-in word list")
+  } else {
     try {
       words = (await askForWords(options)).words
     } catch (e) {
       console.error("Could not get words from the AI:", e)
     }
-  } else {
-    console.warn("AI_API_KEY is not set; using the built-in word list")
   }
 
   const fromAi = words.length

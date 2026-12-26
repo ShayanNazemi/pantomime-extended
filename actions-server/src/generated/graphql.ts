@@ -4341,6 +4341,13 @@ export type StartGameMutationVariables = Exact<{ [key: string]: never; }>;
 
 export type StartGameMutation = { insert_games_one?: Maybe<Pick<Games, 'id'>> };
 
+export type GameStateQueryVariables = Exact<{
+  id: Scalars['uuid'];
+}>;
+
+
+export type GameStateQuery = { games_by_pk?: Maybe<Pick<Games, 'state'>> };
+
 export type GameByIdQueryVariables = Exact<{
   id: Scalars['uuid'];
 }>;
@@ -4406,6 +4413,13 @@ export const StartGameDocument = gql`
   }
 }
     `;
+export const GameStateDocument = gql`
+    query GameState($id: uuid!) {
+  games_by_pk(id: $id) {
+    state
+  }
+}
+    `;
 export const GameByIdDocument = gql`
     query GameById($id: uuid!) {
   games_by_pk(id: $id) {
@@ -4466,6 +4480,9 @@ export function getSdk(client: GraphQLClient, withWrapper: SdkFunctionWrapper = 
     },
     StartGame(variables?: StartGameMutationVariables): Promise<{ data?: StartGameMutation | undefined; extensions?: any; headers: Headers; status: number; errors?: GraphQLError[] | undefined; }> {
         return withWrapper(() => client.rawRequest<StartGameMutation>(print(StartGameDocument), variables));
+    },
+    GameState(variables: GameStateQueryVariables): Promise<{ data?: GameStateQuery | undefined; extensions?: any; headers: Headers; status: number; errors?: GraphQLError[] | undefined; }> {
+        return withWrapper(() => client.rawRequest<GameStateQuery>(print(GameStateDocument), variables));
     },
     GameById(variables: GameByIdQueryVariables): Promise<{ data?: GameByIdQuery | undefined; extensions?: any; headers: Headers; status: number; errors?: GraphQLError[] | undefined; }> {
         return withWrapper(() => client.rawRequest<GameByIdQuery>(print(GameByIdDocument), variables));

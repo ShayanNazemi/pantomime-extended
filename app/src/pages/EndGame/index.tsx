@@ -6,6 +6,7 @@ import { useTitleStyle } from "index"
 import { teamScore } from "lib/score"
 import { Team, TeamColor } from "lib/team"
 import { filter, flatMap, isEmpty, reject, some } from "lodash"
+import { siteUrl } from "lib/siteUrl"
 import AiCards from "pages/EndGame/AiCards"
 import * as React from "react"
 import { Trans, useTranslation } from "react-i18next"
@@ -150,18 +151,12 @@ function EndGame() {
 
           <Grid container justify="center" spacing={2}>
             <Grid item>
-              <TelegramShareButton
-                url={window.location.origin}
-                title={shareContent}
-              >
+              <TelegramShareButton url={siteUrl} title={shareContent}>
                 <TelegramIcon size={50} round />
               </TelegramShareButton>
             </Grid>
             <Grid item>
-              <WhatsappShareButton
-                url={window.location.origin}
-                title={shareContent}
-              >
+              <WhatsappShareButton url={siteUrl} title={shareContent}>
                 <WhatsappIcon size={50} round />
               </WhatsappShareButton>
             </Grid>

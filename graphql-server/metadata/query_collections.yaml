@@ -1,1 +1,329 @@
-[]
+# Written by scripts/update-allowlist.js. Don't edit it by hand.
+- name: allowed-queries
+  definition:
+    queries:
+    - name: AppCurrentPlayer
+      query: |
+        query CurrentPlayer($clientUuid: uuid!, $joinCode: String!) {
+          players(where: {client_uuid: {_eq: $clientUuid}, game: {join_code: {_eq: $joinCode}}}) {
+            id
+            client_uuid
+            username
+            game {
+              id
+              host {
+                id
+                username
+              }
+            }
+          }
+        }
+    - name: AppCurrentGame
+      query: |
+        subscription CurrentGame($joinCode: String!) {
+          games(where: {join_code: {_eq: $joinCode}}) {
+            id
+            join_code
+            starting_letter
+            seconds_per_turn
+            num_entries_per_player
+            num_ai_cards
+            allow_card_skips
+            screen_cards
+            card_play_style
+            state
+            host {
+              id
+              username
+            }
+            rounds(order_by: {order_sequence: asc}) {
+              id
+              value
+            }
+            cards(where: {_or: [{is_allowed: {_is_null: true}}, {is_allowed: {_eq: true}}]}) {
+              id
+              word
+              player_id
+              is_allowed
+              is_ai
+            }
+            players {
+              id
+              client_uuid
+              username
+              team
+              team_sequence
+            }
+            turns(order_by: {sequential_id: asc}) {
+              ...Turn
+            }
+          }
+        }
+        fragment Turn on turns {
+          id
+          player_id
+          started_at
+          review_started_at
+          completed_card_ids
+          seconds_per_turn_override
+        }
+    - name: AppUpdateGameState
+      query: |
+        mutation UpdateGameState($id: uuid!, $state: game_state_enum!) {
+          update_games_by_pk(pk_columns: {id: $id}, _set: {state: $state}) {
+            id
+            state
+          }
+        }
+    - name: AppSubmitCards
+      query: |
+        mutation SubmitCards($cards: [cards_insert_input!]!) {
+          insert_cards(objects: $cards) {
+            returning {
+              id
+              player_id
+              game_id
+              word
+            }
+          }
+        }
+    - name: AppAcceptCard
+      query: |
+        mutation AcceptCard($id: uuid!) {
+          update_cards_by_pk(pk_columns: {id: $id}, _set: {is_allowed: true}) {
+            id
+            is_allowed
+          }
+        }
+    - name: AppRejectCard
+      query: |
+        mutation RejectCard($id: uuid!) {
+          update_cards_by_pk(pk_columns: {id: $id}, _set: {is_allowed: false}) {
+            id
+            is_allowed
+          }
+        }
+    - name: AppAiCardRatings
+      query: |
+        query AiCardRatings($gameId: uuid!) {
+          ai_card_ratings(where: {card: {game_id: {_eq: $gameId}}}) {
+            card_id
+            stars
+          }
+        }
+    - name: AppRateAiCard
+      query: |
+        mutation RateAiCard($cardId: uuid!, $stars: smallint!) {
+          insert_ai_card_ratings_one(object: {card_id: $cardId, stars: $stars}, on_conflict: {constraint: ai_card_ratings_card_id_key, update_columns: [stars]}) {
+            card_id
+            stars
+          }
+        }
+    - name: AppStartGame
+      query: |
+        mutation StartGame {
+          insert_games_one(object: {}) {
+            id
+          }
+        }
+    - name: AppJoinGame
+      query: |
+        mutation JoinGame($gameId: String!, $clientUuid: String!) {
+          joinGame(gameId: $gameId, clientUuid: $clientUuid) {
+            id
+            jwt_token
+          }
+        }
+    - name: AppGameByJoinCode
+      query: |
+        query GameByJoinCode($joinCode: String!) {
+          games(where: {join_code: {_eq: $joinCode}}) {
+            id
+          }
+        }
+    - name: AppGameById
+      query: |
+        subscription GameById($id: uuid!) {
+          games_by_pk(id: $id) {
+            id
+            join_code
+          }
+        }
+    - name: AppUpdateGameSettings
+      query: |
+        mutation UpdateGameSettings($id: uuid!, $input: games_set_input!) {
+          update_games_by_pk(pk_columns: {id: $id}, _set: $input) {
+            id
+            join_code
+            starting_letter
+            seconds_per_turn
+            num_entries_per_player
+            num_ai_cards
+            allow_card_skips
+            screen_cards
+            card_play_style
+          }
+        }
+    - name: AppUpdatePlayer
+      query: |
+        mutation UpdatePlayer($id: uuid!, $input: players_set_input!) {
+          update_players_by_pk(pk_columns: {id: $id}, _set: $input) {
+            id
+            username
+            team
+            team_sequence
+          }
+        }
+    - name: AppRemovePlayer
+      query: |
+        mutation RemovePlayer($id: uuid!) {
+          delete_players_by_pk(id: $id) {
+            id
+          }
+        }
+    - name: AppDeleteRound
+      query: |
+        mutation DeleteRound($id: uuid!, $gameId: uuid!, $rounds: [rounds_insert_input!]!) {
+          delete_rounds_by_pk(id: $id) {
+            id
+          }
+          insert_games_one(object: {id: $gameId, rounds: {data: $rounds, on_conflict: {constraint: rounds_pkey, update_columns: [order_sequence]}}}, on_conflict: {constraint: games_pkey, update_columns: [id]}) {
+            id
+            rounds {
+              id
+              order_sequence
+            }
+          }
+        }
+    - name: AppUpdateAllRounds
+      query: |
+        mutation UpdateAllRounds($gameId: uuid!, $rounds: [rounds_insert_input!]!) {
+          insert_games_one(object: {id: $gameId, rounds: {data: $rounds, on_conflict: {constraint: rounds_pkey, update_columns: [order_sequence]}}}, on_conflict: {constraint: games_pkey, update_columns: [id]}) {
+            id
+            rounds {
+              id
+              order_sequence
+            }
+          }
+        }
+    - name: AppAddRound
+      query: |
+        mutation AddRound($object: rounds_insert_input!) {
+          insert_rounds_one(object: $object) {
+            id
+            value
+            order_sequence
+          }
+        }
+    - name: AppLoadWords
+      query: |
+        mutation LoadWords($objects: [cards_insert_input!]!) {
+          insert_cards(objects: $objects) {
+            returning {
+              id
+            }
+            affected_rows
+          }
+        }
+    - name: AppAddAiCards
+      query: |
+        mutation AddAiCards($gameId: String!) {
+          addAiCards(gameId: $gameId) {
+            added
+            source
+          }
+        }
+    - name: AppCreateTurn
+      query: |
+        mutation CreateTurn($gameId: uuid!, $playerId: uuid!, $roundId: uuid!) {
+          insert_turns_one(object: {game_id: $gameId, player_id: $playerId, round_id: $roundId}) {
+            id
+            game_id
+            player_id
+            round_id
+          }
+        }
+    - name: AppStartTurn
+      query: |
+        mutation StartTurn($currentTurnId: uuid!) {
+          update_turns_by_pk(pk_columns: {id: $currentTurnId}, _set: {started_at: "now()"}) {
+            id
+            started_at
+          }
+        }
+    - name: AppEndCurrentTurnAndStartNextTurn
+      query: |
+        mutation EndCurrentTurnAndStartNextTurn($currentTurnId: uuid!, $completedCardIds: jsonb!, $gameId: uuid!, $currentTurnScorings: [turn_scorings_insert_input!]!, $nextTurnplayerId: uuid!, $nextTurnSecondsPerTurnOverride: Int, $roundId: uuid) {
+          delete_turn_scorings(where: {turn_id: {_eq: $currentTurnId}}) {
+            returning {
+              id
+            }
+          }
+          insert_turn_scorings(objects: $currentTurnScorings) {
+            returning {
+              id
+            }
+          }
+          update_turns_by_pk(pk_columns: {id: $currentTurnId}, _set: {ended_at: "now()", completed_card_ids: $completedCardIds}) {
+            id
+            ended_at
+            completed_card_ids
+          }
+          insert_turns_one(object: {game_id: $gameId, player_id: $nextTurnplayerId, seconds_per_turn_override: $nextTurnSecondsPerTurnOverride, round_id: $roundId}) {
+            id
+            game_id
+            player_id
+            seconds_per_turn_override
+            round_id
+          }
+        }
+    - name: AppStartReview
+      query: |
+        mutation StartReview($currentTurnId: uuid!) {
+          update_turns_by_pk(pk_columns: {id: $currentTurnId}, _set: {review_started_at: "now()"}) {
+            id
+            review_started_at
+          }
+        }
+    - name: AppServerTime
+      query: |
+        query ServerTime {
+          server_time {
+            now
+          }
+        }
+    - name: AppUpdateAllPlayers
+      query: |
+        mutation UpdateAllPlayers($gameId: uuid!, $players: [players_insert_input!]!) {
+          insert_games_one(object: {id: $gameId, players: {data: $players, on_conflict: {constraint: players_pkey, update_columns: [team, team_sequence]}}}, on_conflict: {constraint: games_pkey, update_columns: [id]}) {
+            id
+            players {
+              id
+              game_id
+              team
+              team_sequence
+            }
+          }
+        }
+    - name: ServerStartGame
+      query: |
+        mutation StartGame {
+          insert_games_one(object: {}) {
+            id
+          }
+        }
+    - name: ServerGameById
+      query: |
+        query GameById($id: uuid!) {
+          games_by_pk(id: $id) {
+            id
+            join_code
+          }
+        }
+    - name: ServerBecomeHost
+      query: |
+        mutation BecomeHost($gameId: uuid!, $playerId: uuid!) {
+          update_games_by_pk(pk_columns: {id: $gameId}, _set: {host_id: $playerId}) {
+            id
+          }
+        }

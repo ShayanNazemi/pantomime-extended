@@ -1,0 +1,18 @@
+# Caddy gets and renews the HTTPS certificate for this name by itself.
+{$API_DOMAIN} {
+	request_body {
+		max_size 1MB
+	}
+
+	# Only the game's API is public. Hasura's admin endpoints are not, and the
+	# admin secret isn't accepted from outside.
+	@public path /v1/graphql /healthz
+	handle @public {
+		reverse_proxy graphql-engine:8080 {
+			header_up -X-Hasura-Admin-Secret
+		}
+	}
+	handle {
+		respond 404
+	}
+}

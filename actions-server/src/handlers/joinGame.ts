@@ -8,7 +8,10 @@ const handler = async (req: Request, res: Response) => {
     return res.status(500)
   }
 
-  const client = graphQLClient()
+  // Player ids work like passwords, so only this server may look them up.
+  const client = graphQLClient({
+    adminSecret: process.env.HASURA_GRAPHQL_ADMIN_SECRET,
+  })
 
   // get request input
   const { gameId, clientUuid } = req.body.input
@@ -31,6 +34,10 @@ const handler = async (req: Request, res: Response) => {
     } else {
       // new player for game
       try {
+        const { data: game } = await client.GameState({ id: gameId })
+        if (game?.games_by_pk?.state !== "lobby") {
+          return res.status(400).json({ message: "cannot join this game" })
+        }
         const { data: data_insert, errors } = await client.InsertPlayerForGame({
           gameId,
           clientUuid,

@@ -1,0 +1,108 @@
+# The backend as it runs online. Started by setup.sh, which also writes .env.
+# Only Caddy can be reached from the internet.
+name: pantomime-live
+
+x-defaults: &defaults
+  restart: always
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: "3" }
+
+services:
+  postgres:
+    <<: *defaults
+    image: postgres:17-alpine
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run setup.sh first}
+    healthcheck:
+      test: pg_isready -U postgres -h 127.0.0.1
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  actions-server:
+    <<: *defaults
+    build: ../actions-server
+    environment:
+      NODE_ENV: production
+      HASURA_ENDPOINT: http://graphql-engine:8080/v1/graphql
+      HASURA_GRAPHQL_ADMIN_SECRET: ${HASURA_ADMIN_SECRET:?Run setup.sh first}
+      HASURA_GRAPHQL_JWT_SECRET: ${JWT_KEY:?Run setup.sh first}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_DAILY_LIMIT: ${AI_DAILY_LIMIT:-300}
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_MODEL: ${AI_MODEL:-}
+
+  graphql-engine:
+    <<: *defaults
+    image: hasura/graphql-engine:v2.51.11-ce.cli-migrations-v2
+    depends_on:
+      postgres: { condition: service_healthy }
+      actions-server: { condition: service_started }
+    volumes:
+      - ../graphql-server/migrations:/hasura-migrations:ro
+      - ../graphql-server/metadata:/hasura-metadata:ro
+    environment:
+      HASURA_GRAPHQL_DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@postgres:5432/postgres
+      HASURA_GRAPHQL_ADMIN_SECRET: ${HASURA_ADMIN_SECRET}
+      HASURA_GRAPHQL_JWT_SECRET: '{"type":"HS256","key":"${JWT_KEY}"}'
+      HASURA_GRAPHQL_UNAUTHORIZED_ROLE: anonymous
+      HASURA_GRAPHQL_CORS_DOMAIN: ${SITE_ORIGIN:?Run setup.sh first}
+      HASURA_GRAPHQL_ENABLE_ALLOWLIST: "true"
+      HASURA_GRAPHQL_ENABLE_CONSOLE: "false"
+      HASURA_GRAPHQL_ENABLE_TELEMETRY: "false"
+      HASURA_GRAPHQL_ENABLED_LOG_TYPES: startup, webhook-log
+      HASURA_GRAPHQL_MIGRATIONS_SERVER_TIMEOUT: "120"
+      ACTION_BASE_ENDPOINT: http://actions-server:3001
+    healthcheck:
+      test: curl -fs http://localhost:8080/healthz || exit 1
+      interval: 10s
+      timeout: 3s
+      retries: 20
+      start_period: 60s
+
+  caddy:
+    <<: *defaults
+    image: caddy:2-alpine
+    depends_on:
+      - graphql-engine
+    ports:
+      - 80:80
+      - 443:443
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?Run setup.sh first}
+
+  # One backup a day in ./backups, kept for a week
+  backup:
+    <<: *defaults
+    image: postgres:17-alpine
+    depends_on:
+      postgres: { condition: service_healthy }
+    volumes:
+      - ./backups:/backups
+    environment:
+      PGHOST: postgres
+      PGUSER: postgres
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    init: true
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        umask 077
+        while true; do
+          file="/backups/$$(date +%F).dump"
+          if pg_dump --format=custom --file="$$file.part" postgres; then
+            mv "$$file.part" "$$file"
+            find /backups -name '*.dump' -mtime +7 -delete
+          fi
+          sleep 86400
+        done
+
+volumes:
+  db_data:
+  caddy_data:

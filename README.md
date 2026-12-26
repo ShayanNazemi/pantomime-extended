@@ -57,6 +57,10 @@ cd actions-server && npm test    # AI card logic; needs no Docker, network or ke
 node scripts/test-backend.js     # who may rate and add cards; needs the game running
 ```
 
+## Put it online
+
+See [deploy/README.md](deploy/README.md): the front end goes on GitHub Pages, the backend on a small server.
+
 ## Where things are
 
 | Path | What it is |
@@ -79,7 +83,7 @@ Any API with an OpenAI-style `/chat/completions` endpoint can be used: set `AI_B
 
 ## Development
 
-Use Node 16 for `app` and Node 22 for `actions-server`. After changing a `.graphql` file or the database, regenerate the types with `yarn gql-gen` in both folders while Docker is running. Check your changes with `yarn lint`.
+Use Node 16 for `app` and Node 22 for `actions-server`. After changing a `.graphql` file or the database, regenerate the types with `yarn gql-gen` in both folders while Docker is running. Then run `node scripts/update-allowlist.js`: online, the backend only accepts the queries on that list. Check your changes with `yarn lint`.
 
 ## License
 

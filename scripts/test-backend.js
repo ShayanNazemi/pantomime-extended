@@ -3,6 +3,7 @@
 // who may add AI cards, who may rate them, and that ratings are saved.
 // Cleans up the ratings it makes, so they don't influence real games.
 const { execFileSync } = require("child_process")
+const { randomUUID } = require("crypto")
 const fs = require("fs")
 const path = require("path")
 
@@ -153,6 +154,21 @@ async function main() {
     check(
       "the host can still screen players' cards",
       Boolean(result.data?.update_cards_by_pk),
+      result
+    )
+
+    result = await send({}, `{ players { id client_uuid } }`)
+    check("strangers can't list players", Boolean(result.errors), result)
+    const join = (game) =>
+      `mutation { joinGame(gameId: "${
+        game.id
+      }", clientUuid: "${randomUUID()}") { id } }`
+    result = await send({}, join(playing))
+    check("no new players after the start", Boolean(result.errors), result)
+    result = await send({}, join(lobby))
+    check(
+      "new players can join the lobby",
+      Boolean(result.data?.joinGame),
       result
     )
 

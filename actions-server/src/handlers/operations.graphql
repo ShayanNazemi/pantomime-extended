@@ -24,6 +24,12 @@ mutation StartGame {
   }
 }
 
+query GameState($id: uuid!) {
+  games_by_pk(id: $id) {
+    state
+  }
+}
+
 query GameById($id: uuid!) {
   games_by_pk(id: $id) {
     id

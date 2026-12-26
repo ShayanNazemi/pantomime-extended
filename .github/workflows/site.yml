@@ -1,0 +1,77 @@
+name: site
+
+# Checks every push, then publishes the front end to GitHub Pages. Nothing is
+# published until the repository variable API_DOMAIN is set to the server's name.
+on:
+  push:
+    branches: [persian-edition]
+  pull_request:
+    branches: [persian-edition]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-server:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: actions-server
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: yarn
+          cache-dependency-path: actions-server/yarn.lock
+      - run: yarn install --frozen-lockfile
+      - run: yarn lint
+      - run: yarn test
+      - run: node ../scripts/update-allowlist.js --check
+
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+          cache-dependency-path: app/yarn.lock
+      - run: yarn install --frozen-lockfile
+      - run: yarn lint
+      - name: Build
+        env:
+          CI: "false" # otherwise lint warnings stop the build
+          PUBLIC_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          REACT_APP_FISHBOWL_GRAPHQL_ENDPOINT: https://${{ vars.API_DOMAIN }}/v1/graphql
+          REACT_APP_FISHBOWL_WS_GRAPHQL_ENDPOINT: wss://${{ vars.API_DOMAIN }}/v1/graphql
+        run: |
+          PUBLIC_URL="$(echo "$PUBLIC_URL" | tr '[:upper:]' '[:lower:]')"
+          export PUBLIC_URL
+          yarn build
+          # Pages shows 404.html for links like /game/ABCD, so make it the game
+          cp build/index.html build/404.html
+      - if: vars.API_DOMAIN != '' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: app/build
+
+  deploy:
+    needs: [check-server, build]
+    if: vars.API_DOMAIN != '' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency: pages
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
