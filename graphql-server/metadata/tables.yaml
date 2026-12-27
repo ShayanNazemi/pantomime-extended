@@ -226,6 +226,37 @@
       check: null
 - table:
     schema: public
+    name: player_phrases
+  object_relationships:
+  - name: card
+    using:
+      foreign_key_constraint_on: card_id
+  select_permissions:
+  - role: player
+    permission:
+      columns:
+      - card_id
+      - stars
+      filter:
+        card:
+          game:
+            host_id:
+              _eq: X-Hasura-User-Id
+  update_permissions:
+  - role: player
+    permission:
+      columns:
+      - stars
+      filter:
+        card:
+          game:
+            host_id:
+              _eq: X-Hasura-User-Id
+      check:
+        stars:
+          _is_null: false
+- table:
+    schema: public
     name: players
   object_relationships:
   - name: game

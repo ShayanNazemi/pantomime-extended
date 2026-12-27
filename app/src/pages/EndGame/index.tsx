@@ -1,13 +1,14 @@
 import { Box, Button, Divider, Grid, Typography } from "@material-ui/core"
 import { PlayerChipList } from "components/PlayerChipList"
 import { CurrentGameContext } from "contexts/CurrentGame"
-import { CurrentPlayerContext } from "contexts/CurrentPlayer"
+import { CurrentPlayerContext, PlayerRole } from "contexts/CurrentPlayer"
 import { useTitleStyle } from "index"
 import { teamScore } from "lib/score"
 import { Team, TeamColor } from "lib/team"
-import { filter, flatMap, isEmpty, reject, some } from "lodash"
+import { every, filter, flatMap, isEmpty, reject, some } from "lodash"
 import { siteUrl } from "lib/siteUrl"
 import AiCards from "pages/EndGame/AiCards"
+import PlayerCards from "pages/EndGame/PlayerCards"
 import * as React from "react"
 import { Trans, useTranslation } from "react-i18next"
 import { Redirect } from "react-router-dom"
@@ -132,6 +133,17 @@ function EndGame() {
             </Grid>
           </>
         )}
+        {currentPlayer.role === PlayerRole.Host &&
+          !every(currentGame.cards, "is_ai") && (
+            <>
+              <Grid item>
+                <Divider variant="fullWidth"></Divider>
+              </Grid>
+              <Grid item>
+                <PlayerCards />
+              </Grid>
+            </>
+          )}
         <Grid item>
           <Divider variant="fullWidth"></Divider>
         </Grid>

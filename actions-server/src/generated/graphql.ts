@@ -1391,6 +1391,10 @@ export type MutationRoot = {
   delete_games?: Maybe<GamesMutationResponse>;
   /** delete single row from the table: "games" */
   delete_games_by_pk?: Maybe<Games>;
+  /** delete data from the table: "player_phrases" */
+  delete_player_phrases?: Maybe<PlayerPhrasesMutationResponse>;
+  /** delete single row from the table: "player_phrases" */
+  delete_player_phrases_by_pk?: Maybe<PlayerPhrases>;
   /** delete data from the table: "players" */
   delete_players?: Maybe<PlayersMutationResponse>;
   /** delete single row from the table: "players" */
@@ -1427,6 +1431,10 @@ export type MutationRoot = {
   insert_games?: Maybe<GamesMutationResponse>;
   /** insert a single row into the table: "games" */
   insert_games_one?: Maybe<Games>;
+  /** insert data into the table: "player_phrases" */
+  insert_player_phrases?: Maybe<PlayerPhrasesMutationResponse>;
+  /** insert a single row into the table: "player_phrases" */
+  insert_player_phrases_one?: Maybe<PlayerPhrases>;
   /** insert data into the table: "players" */
   insert_players?: Maybe<PlayersMutationResponse>;
   /** insert a single row into the table: "players" */
@@ -1475,6 +1483,12 @@ export type MutationRoot = {
   update_games_by_pk?: Maybe<Games>;
   /** update multiples rows of table: "games" */
   update_games_many?: Maybe<Array<Maybe<GamesMutationResponse>>>;
+  /** update data of the table: "player_phrases" */
+  update_player_phrases?: Maybe<PlayerPhrasesMutationResponse>;
+  /** update single row of the table: "player_phrases" */
+  update_player_phrases_by_pk?: Maybe<PlayerPhrases>;
+  /** update multiples rows of table: "player_phrases" */
+  update_player_phrases_many?: Maybe<Array<Maybe<PlayerPhrasesMutationResponse>>>;
   /** update data of the table: "players" */
   update_players?: Maybe<PlayersMutationResponse>;
   /** update single row of the table: "players" */
@@ -1564,6 +1578,18 @@ export type MutationRootDeleteGamesArgs = {
 
 /** mutation root */
 export type MutationRootDeleteGamesByPkArgs = {
+  id: Scalars['uuid'];
+};
+
+
+/** mutation root */
+export type MutationRootDeletePlayerPhrasesArgs = {
+  where: PlayerPhrasesBoolExp;
+};
+
+
+/** mutation root */
+export type MutationRootDeletePlayerPhrasesByPkArgs = {
   id: Scalars['uuid'];
 };
 
@@ -1683,6 +1709,20 @@ export type MutationRootInsertGamesArgs = {
 export type MutationRootInsertGamesOneArgs = {
   object: GamesInsertInput;
   on_conflict?: Maybe<GamesOnConflict>;
+};
+
+
+/** mutation root */
+export type MutationRootInsertPlayerPhrasesArgs = {
+  objects: Array<PlayerPhrasesInsertInput>;
+  on_conflict?: Maybe<PlayerPhrasesOnConflict>;
+};
+
+
+/** mutation root */
+export type MutationRootInsertPlayerPhrasesOneArgs = {
+  object: PlayerPhrasesInsertInput;
+  on_conflict?: Maybe<PlayerPhrasesOnConflict>;
 };
 
 
@@ -1854,6 +1894,28 @@ export type MutationRootUpdateGamesManyArgs = {
 
 
 /** mutation root */
+export type MutationRootUpdatePlayerPhrasesArgs = {
+  _inc?: Maybe<PlayerPhrasesIncInput>;
+  _set?: Maybe<PlayerPhrasesSetInput>;
+  where: PlayerPhrasesBoolExp;
+};
+
+
+/** mutation root */
+export type MutationRootUpdatePlayerPhrasesByPkArgs = {
+  _inc?: Maybe<PlayerPhrasesIncInput>;
+  _set?: Maybe<PlayerPhrasesSetInput>;
+  pk_columns: PlayerPhrasesPkColumnsInput;
+};
+
+
+/** mutation root */
+export type MutationRootUpdatePlayerPhrasesManyArgs = {
+  updates: Array<PlayerPhrasesUpdates>;
+};
+
+
+/** mutation root */
 export type MutationRootUpdatePlayersArgs = {
   _inc?: Maybe<PlayersIncInput>;
   _set?: Maybe<PlayersSetInput>;
@@ -1969,6 +2031,244 @@ export enum OrderBy {
   /** in descending order, nulls last */
   DescNullsLast = 'desc_nulls_last'
 }
+
+/** columns and relationships of "player_phrases" */
+export type PlayerPhrases = {
+  /** An object relationship */
+  card?: Maybe<Cards>;
+  card_id?: Maybe<Scalars['uuid']>;
+  created_at: Scalars['timestamptz'];
+  id: Scalars['uuid'];
+  stars?: Maybe<Scalars['smallint']>;
+  updated_at: Scalars['timestamptz'];
+  word: Scalars['String'];
+};
+
+/** aggregated selection of "player_phrases" */
+export type PlayerPhrasesAggregate = {
+  aggregate?: Maybe<PlayerPhrasesAggregateFields>;
+  nodes: Array<PlayerPhrases>;
+};
+
+/** aggregate fields of "player_phrases" */
+export type PlayerPhrasesAggregateFields = {
+  avg?: Maybe<PlayerPhrasesAvgFields>;
+  count: Scalars['Int'];
+  max?: Maybe<PlayerPhrasesMaxFields>;
+  min?: Maybe<PlayerPhrasesMinFields>;
+  stddev?: Maybe<PlayerPhrasesStddevFields>;
+  stddev_pop?: Maybe<PlayerPhrasesStddevPopFields>;
+  stddev_samp?: Maybe<PlayerPhrasesStddevSampFields>;
+  sum?: Maybe<PlayerPhrasesSumFields>;
+  var_pop?: Maybe<PlayerPhrasesVarPopFields>;
+  var_samp?: Maybe<PlayerPhrasesVarSampFields>;
+  variance?: Maybe<PlayerPhrasesVarianceFields>;
+};
+
+
+/** aggregate fields of "player_phrases" */
+export type PlayerPhrasesAggregateFieldsCountArgs = {
+  columns?: Maybe<Array<PlayerPhrasesSelectColumn>>;
+  distinct?: Maybe<Scalars['Boolean']>;
+};
+
+/** aggregate avg on columns */
+export type PlayerPhrasesAvgFields = {
+  stars?: Maybe<Scalars['Float']>;
+};
+
+/** Boolean expression to filter rows from the table "player_phrases". All fields are combined with a logical 'AND'. */
+export type PlayerPhrasesBoolExp = {
+  _and?: Maybe<Array<PlayerPhrasesBoolExp>>;
+  _not?: Maybe<PlayerPhrasesBoolExp>;
+  _or?: Maybe<Array<PlayerPhrasesBoolExp>>;
+  card?: Maybe<CardsBoolExp>;
+  card_id?: Maybe<UuidComparisonExp>;
+  created_at?: Maybe<TimestamptzComparisonExp>;
+  id?: Maybe<UuidComparisonExp>;
+  stars?: Maybe<SmallintComparisonExp>;
+  updated_at?: Maybe<TimestamptzComparisonExp>;
+  word?: Maybe<StringComparisonExp>;
+};
+
+/** unique or primary key constraints on table "player_phrases" */
+export enum PlayerPhrasesConstraint {
+  /** unique or primary key constraint on columns "card_id" */
+  PlayerPhrasesCardIdKey = 'player_phrases_card_id_key',
+  /** unique or primary key constraint on columns "id" */
+  PlayerPhrasesPkey = 'player_phrases_pkey'
+}
+
+/** input type for incrementing numeric columns in table "player_phrases" */
+export type PlayerPhrasesIncInput = {
+  stars?: Maybe<Scalars['smallint']>;
+};
+
+/** input type for inserting data into table "player_phrases" */
+export type PlayerPhrasesInsertInput = {
+  card?: Maybe<CardsObjRelInsertInput>;
+  card_id?: Maybe<Scalars['uuid']>;
+  created_at?: Maybe<Scalars['timestamptz']>;
+  id?: Maybe<Scalars['uuid']>;
+  stars?: Maybe<Scalars['smallint']>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
+  word?: Maybe<Scalars['String']>;
+};
+
+/** aggregate max on columns */
+export type PlayerPhrasesMaxFields = {
+  card_id?: Maybe<Scalars['uuid']>;
+  created_at?: Maybe<Scalars['timestamptz']>;
+  id?: Maybe<Scalars['uuid']>;
+  stars?: Maybe<Scalars['smallint']>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
+  word?: Maybe<Scalars['String']>;
+};
+
+/** aggregate min on columns */
+export type PlayerPhrasesMinFields = {
+  card_id?: Maybe<Scalars['uuid']>;
+  created_at?: Maybe<Scalars['timestamptz']>;
+  id?: Maybe<Scalars['uuid']>;
+  stars?: Maybe<Scalars['smallint']>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
+  word?: Maybe<Scalars['String']>;
+};
+
+/** response of any mutation on the table "player_phrases" */
+export type PlayerPhrasesMutationResponse = {
+  /** number of rows affected by the mutation */
+  affected_rows: Scalars['Int'];
+  /** data from the rows affected by the mutation */
+  returning: Array<PlayerPhrases>;
+};
+
+/** on_conflict condition type for table "player_phrases" */
+export type PlayerPhrasesOnConflict = {
+  constraint: PlayerPhrasesConstraint;
+  update_columns?: Array<PlayerPhrasesUpdateColumn>;
+  where?: Maybe<PlayerPhrasesBoolExp>;
+};
+
+/** Ordering options when selecting data from "player_phrases". */
+export type PlayerPhrasesOrderBy = {
+  card?: Maybe<CardsOrderBy>;
+  card_id?: Maybe<OrderBy>;
+  created_at?: Maybe<OrderBy>;
+  id?: Maybe<OrderBy>;
+  stars?: Maybe<OrderBy>;
+  updated_at?: Maybe<OrderBy>;
+  word?: Maybe<OrderBy>;
+};
+
+/** primary key columns input for table: player_phrases */
+export type PlayerPhrasesPkColumnsInput = {
+  id: Scalars['uuid'];
+};
+
+/** select columns of table "player_phrases" */
+export enum PlayerPhrasesSelectColumn {
+  /** column name */
+  CardId = 'card_id',
+  /** column name */
+  CreatedAt = 'created_at',
+  /** column name */
+  Id = 'id',
+  /** column name */
+  Stars = 'stars',
+  /** column name */
+  UpdatedAt = 'updated_at',
+  /** column name */
+  Word = 'word'
+}
+
+/** input type for updating data in table "player_phrases" */
+export type PlayerPhrasesSetInput = {
+  card_id?: Maybe<Scalars['uuid']>;
+  created_at?: Maybe<Scalars['timestamptz']>;
+  id?: Maybe<Scalars['uuid']>;
+  stars?: Maybe<Scalars['smallint']>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
+  word?: Maybe<Scalars['String']>;
+};
+
+/** aggregate stddev on columns */
+export type PlayerPhrasesStddevFields = {
+  stars?: Maybe<Scalars['Float']>;
+};
+
+/** aggregate stddev_pop on columns */
+export type PlayerPhrasesStddevPopFields = {
+  stars?: Maybe<Scalars['Float']>;
+};
+
+/** aggregate stddev_samp on columns */
+export type PlayerPhrasesStddevSampFields = {
+  stars?: Maybe<Scalars['Float']>;
+};
+
+/** Streaming cursor of the table "player_phrases" */
+export type PlayerPhrasesStreamCursorInput = {
+  /** Stream column input with initial value */
+  initial_value: PlayerPhrasesStreamCursorValueInput;
+  /** cursor ordering */
+  ordering?: Maybe<CursorOrdering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type PlayerPhrasesStreamCursorValueInput = {
+  card_id?: Maybe<Scalars['uuid']>;
+  created_at?: Maybe<Scalars['timestamptz']>;
+  id?: Maybe<Scalars['uuid']>;
+  stars?: Maybe<Scalars['smallint']>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
+  word?: Maybe<Scalars['String']>;
+};
+
+/** aggregate sum on columns */
+export type PlayerPhrasesSumFields = {
+  stars?: Maybe<Scalars['smallint']>;
+};
+
+/** update columns of table "player_phrases" */
+export enum PlayerPhrasesUpdateColumn {
+  /** column name */
+  CardId = 'card_id',
+  /** column name */
+  CreatedAt = 'created_at',
+  /** column name */
+  Id = 'id',
+  /** column name */
+  Stars = 'stars',
+  /** column name */
+  UpdatedAt = 'updated_at',
+  /** column name */
+  Word = 'word'
+}
+
+export type PlayerPhrasesUpdates = {
+  /** increments the numeric columns with given value of the filtered values */
+  _inc?: Maybe<PlayerPhrasesIncInput>;
+  /** sets the columns of the filtered rows to the given values */
+  _set?: Maybe<PlayerPhrasesSetInput>;
+  /** filter the rows which have to be updated */
+  where: PlayerPhrasesBoolExp;
+};
+
+/** aggregate var_pop on columns */
+export type PlayerPhrasesVarPopFields = {
+  stars?: Maybe<Scalars['Float']>;
+};
+
+/** aggregate var_samp on columns */
+export type PlayerPhrasesVarSampFields = {
+  stars?: Maybe<Scalars['Float']>;
+};
+
+/** aggregate variance on columns */
+export type PlayerPhrasesVarianceFields = {
+  stars?: Maybe<Scalars['Float']>;
+};
 
 /** columns and relationships of "players" */
 export type Players = {
@@ -2367,6 +2667,12 @@ export type QueryRoot = {
   games_aggregate: GamesAggregate;
   /** fetch data from the table: "games" using primary key columns */
   games_by_pk?: Maybe<Games>;
+  /** fetch data from the table: "player_phrases" */
+  player_phrases: Array<PlayerPhrases>;
+  /** fetch aggregated fields from the table: "player_phrases" */
+  player_phrases_aggregate: PlayerPhrasesAggregate;
+  /** fetch data from the table: "player_phrases" using primary key columns */
+  player_phrases_by_pk?: Maybe<PlayerPhrases>;
   /** An array relationship */
   players: Array<Players>;
   /** An aggregate relationship */
@@ -2509,6 +2815,29 @@ export type QueryRootGamesAggregateArgs = {
 
 
 export type QueryRootGamesByPkArgs = {
+  id: Scalars['uuid'];
+};
+
+
+export type QueryRootPlayerPhrasesArgs = {
+  distinct_on?: Maybe<Array<PlayerPhrasesSelectColumn>>;
+  limit?: Maybe<Scalars['Int']>;
+  offset?: Maybe<Scalars['Int']>;
+  order_by?: Maybe<Array<PlayerPhrasesOrderBy>>;
+  where?: Maybe<PlayerPhrasesBoolExp>;
+};
+
+
+export type QueryRootPlayerPhrasesAggregateArgs = {
+  distinct_on?: Maybe<Array<PlayerPhrasesSelectColumn>>;
+  limit?: Maybe<Scalars['Int']>;
+  offset?: Maybe<Scalars['Int']>;
+  order_by?: Maybe<Array<PlayerPhrasesOrderBy>>;
+  where?: Maybe<PlayerPhrasesBoolExp>;
+};
+
+
+export type QueryRootPlayerPhrasesByPkArgs = {
   id: Scalars['uuid'];
 };
 
@@ -3073,6 +3402,14 @@ export type SubscriptionRoot = {
   games_by_pk?: Maybe<Games>;
   /** fetch data from the table in a streaming manner: "games" */
   games_stream: Array<Games>;
+  /** fetch data from the table: "player_phrases" */
+  player_phrases: Array<PlayerPhrases>;
+  /** fetch aggregated fields from the table: "player_phrases" */
+  player_phrases_aggregate: PlayerPhrasesAggregate;
+  /** fetch data from the table: "player_phrases" using primary key columns */
+  player_phrases_by_pk?: Maybe<PlayerPhrases>;
+  /** fetch data from the table in a streaming manner: "player_phrases" */
+  player_phrases_stream: Array<PlayerPhrases>;
   /** An array relationship */
   players: Array<Players>;
   /** An aggregate relationship */
@@ -3261,6 +3598,36 @@ export type SubscriptionRootGamesStreamArgs = {
   batch_size: Scalars['Int'];
   cursor: Array<Maybe<GamesStreamCursorInput>>;
   where?: Maybe<GamesBoolExp>;
+};
+
+
+export type SubscriptionRootPlayerPhrasesArgs = {
+  distinct_on?: Maybe<Array<PlayerPhrasesSelectColumn>>;
+  limit?: Maybe<Scalars['Int']>;
+  offset?: Maybe<Scalars['Int']>;
+  order_by?: Maybe<Array<PlayerPhrasesOrderBy>>;
+  where?: Maybe<PlayerPhrasesBoolExp>;
+};
+
+
+export type SubscriptionRootPlayerPhrasesAggregateArgs = {
+  distinct_on?: Maybe<Array<PlayerPhrasesSelectColumn>>;
+  limit?: Maybe<Scalars['Int']>;
+  offset?: Maybe<Scalars['Int']>;
+  order_by?: Maybe<Array<PlayerPhrasesOrderBy>>;
+  where?: Maybe<PlayerPhrasesBoolExp>;
+};
+
+
+export type SubscriptionRootPlayerPhrasesByPkArgs = {
+  id: Scalars['uuid'];
+};
+
+
+export type SubscriptionRootPlayerPhrasesStreamArgs = {
+  batch_size: Scalars['Int'];
+  cursor: Array<Maybe<PlayerPhrasesStreamCursorInput>>;
+  where?: Maybe<PlayerPhrasesBoolExp>;
 };
 
 

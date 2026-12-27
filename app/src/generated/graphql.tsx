@@ -1089,6 +1089,8 @@ export type MutationRoot = {
   delete_game_state_by_pk?: Maybe<GameState>;
   delete_games?: Maybe<GamesMutationResponse>;
   delete_games_by_pk?: Maybe<Games>;
+  delete_player_phrases?: Maybe<PlayerPhrasesMutationResponse>;
+  delete_player_phrases_by_pk?: Maybe<PlayerPhrases>;
   delete_players?: Maybe<PlayersMutationResponse>;
   delete_players_by_pk?: Maybe<Players>;
   delete_rounds?: Maybe<RoundsMutationResponse>;
@@ -1107,6 +1109,8 @@ export type MutationRoot = {
   insert_game_state_one?: Maybe<GameState>;
   insert_games?: Maybe<GamesMutationResponse>;
   insert_games_one?: Maybe<Games>;
+  insert_player_phrases?: Maybe<PlayerPhrasesMutationResponse>;
+  insert_player_phrases_one?: Maybe<PlayerPhrases>;
   insert_players?: Maybe<PlayersMutationResponse>;
   insert_players_one?: Maybe<Players>;
   insert_rounds?: Maybe<RoundsMutationResponse>;
@@ -1132,6 +1136,9 @@ export type MutationRoot = {
   update_games?: Maybe<GamesMutationResponse>;
   update_games_by_pk?: Maybe<Games>;
   update_games_many?: Maybe<Array<Maybe<GamesMutationResponse>>>;
+  update_player_phrases?: Maybe<PlayerPhrasesMutationResponse>;
+  update_player_phrases_by_pk?: Maybe<PlayerPhrases>;
+  update_player_phrases_many?: Maybe<Array<Maybe<PlayerPhrasesMutationResponse>>>;
   update_players?: Maybe<PlayersMutationResponse>;
   update_players_by_pk?: Maybe<Players>;
   update_players_many?: Maybe<Array<Maybe<PlayersMutationResponse>>>;
@@ -1198,6 +1205,16 @@ export type MutationRootDeleteGamesArgs = {
 
 
 export type MutationRootDeleteGamesByPkArgs = {
+  id: Scalars['uuid'];
+};
+
+
+export type MutationRootDeletePlayerPhrasesArgs = {
+  where: PlayerPhrasesBoolExp;
+};
+
+
+export type MutationRootDeletePlayerPhrasesByPkArgs = {
   id: Scalars['uuid'];
 };
 
@@ -1299,6 +1316,18 @@ export type MutationRootInsertGamesArgs = {
 export type MutationRootInsertGamesOneArgs = {
   object: GamesInsertInput;
   on_conflict?: Maybe<GamesOnConflict>;
+};
+
+
+export type MutationRootInsertPlayerPhrasesArgs = {
+  objects: Array<PlayerPhrasesInsertInput>;
+  on_conflict?: Maybe<PlayerPhrasesOnConflict>;
+};
+
+
+export type MutationRootInsertPlayerPhrasesOneArgs = {
+  object: PlayerPhrasesInsertInput;
+  on_conflict?: Maybe<PlayerPhrasesOnConflict>;
 };
 
 
@@ -1445,6 +1474,25 @@ export type MutationRootUpdateGamesManyArgs = {
 };
 
 
+export type MutationRootUpdatePlayerPhrasesArgs = {
+  _inc?: Maybe<PlayerPhrasesIncInput>;
+  _set?: Maybe<PlayerPhrasesSetInput>;
+  where: PlayerPhrasesBoolExp;
+};
+
+
+export type MutationRootUpdatePlayerPhrasesByPkArgs = {
+  _inc?: Maybe<PlayerPhrasesIncInput>;
+  _set?: Maybe<PlayerPhrasesSetInput>;
+  pk_columns: PlayerPhrasesPkColumnsInput;
+};
+
+
+export type MutationRootUpdatePlayerPhrasesManyArgs = {
+  updates: Array<PlayerPhrasesUpdates>;
+};
+
+
 export type MutationRootUpdatePlayersArgs = {
   _inc?: Maybe<PlayersIncInput>;
   _set?: Maybe<PlayersSetInput>;
@@ -1542,6 +1590,195 @@ export enum OrderBy {
   DescNullsFirst = 'desc_nulls_first',
   DescNullsLast = 'desc_nulls_last'
 }
+
+export type PlayerPhrases = {
+  card?: Maybe<Cards>;
+  card_id?: Maybe<Scalars['uuid']>;
+  created_at: Scalars['timestamptz'];
+  id: Scalars['uuid'];
+  stars?: Maybe<Scalars['smallint']>;
+  updated_at: Scalars['timestamptz'];
+  word: Scalars['String'];
+};
+
+export type PlayerPhrasesAggregate = {
+  aggregate?: Maybe<PlayerPhrasesAggregateFields>;
+  nodes: Array<PlayerPhrases>;
+};
+
+export type PlayerPhrasesAggregateFields = {
+  avg?: Maybe<PlayerPhrasesAvgFields>;
+  count: Scalars['Int'];
+  max?: Maybe<PlayerPhrasesMaxFields>;
+  min?: Maybe<PlayerPhrasesMinFields>;
+  stddev?: Maybe<PlayerPhrasesStddevFields>;
+  stddev_pop?: Maybe<PlayerPhrasesStddevPopFields>;
+  stddev_samp?: Maybe<PlayerPhrasesStddevSampFields>;
+  sum?: Maybe<PlayerPhrasesSumFields>;
+  var_pop?: Maybe<PlayerPhrasesVarPopFields>;
+  var_samp?: Maybe<PlayerPhrasesVarSampFields>;
+  variance?: Maybe<PlayerPhrasesVarianceFields>;
+};
+
+
+export type PlayerPhrasesAggregateFieldsCountArgs = {
+  columns?: Maybe<Array<PlayerPhrasesSelectColumn>>;
+  distinct?: Maybe<Scalars['Boolean']>;
+};
+
+export type PlayerPhrasesAvgFields = {
+  stars?: Maybe<Scalars['Float']>;
+};
+
+export type PlayerPhrasesBoolExp = {
+  _and?: Maybe<Array<PlayerPhrasesBoolExp>>;
+  _not?: Maybe<PlayerPhrasesBoolExp>;
+  _or?: Maybe<Array<PlayerPhrasesBoolExp>>;
+  card?: Maybe<CardsBoolExp>;
+  card_id?: Maybe<UuidComparisonExp>;
+  created_at?: Maybe<TimestamptzComparisonExp>;
+  id?: Maybe<UuidComparisonExp>;
+  stars?: Maybe<SmallintComparisonExp>;
+  updated_at?: Maybe<TimestamptzComparisonExp>;
+  word?: Maybe<StringComparisonExp>;
+};
+
+export enum PlayerPhrasesConstraint {
+  PlayerPhrasesCardIdKey = 'player_phrases_card_id_key',
+  PlayerPhrasesPkey = 'player_phrases_pkey'
+}
+
+export type PlayerPhrasesIncInput = {
+  stars?: Maybe<Scalars['smallint']>;
+};
+
+export type PlayerPhrasesInsertInput = {
+  card?: Maybe<CardsObjRelInsertInput>;
+  card_id?: Maybe<Scalars['uuid']>;
+  created_at?: Maybe<Scalars['timestamptz']>;
+  id?: Maybe<Scalars['uuid']>;
+  stars?: Maybe<Scalars['smallint']>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
+  word?: Maybe<Scalars['String']>;
+};
+
+export type PlayerPhrasesMaxFields = {
+  card_id?: Maybe<Scalars['uuid']>;
+  created_at?: Maybe<Scalars['timestamptz']>;
+  id?: Maybe<Scalars['uuid']>;
+  stars?: Maybe<Scalars['smallint']>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
+  word?: Maybe<Scalars['String']>;
+};
+
+export type PlayerPhrasesMinFields = {
+  card_id?: Maybe<Scalars['uuid']>;
+  created_at?: Maybe<Scalars['timestamptz']>;
+  id?: Maybe<Scalars['uuid']>;
+  stars?: Maybe<Scalars['smallint']>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
+  word?: Maybe<Scalars['String']>;
+};
+
+export type PlayerPhrasesMutationResponse = {
+  affected_rows: Scalars['Int'];
+  returning: Array<PlayerPhrases>;
+};
+
+export type PlayerPhrasesOnConflict = {
+  constraint: PlayerPhrasesConstraint;
+  update_columns: Array<PlayerPhrasesUpdateColumn>;
+  where?: Maybe<PlayerPhrasesBoolExp>;
+};
+
+export type PlayerPhrasesOrderBy = {
+  card?: Maybe<CardsOrderBy>;
+  card_id?: Maybe<OrderBy>;
+  created_at?: Maybe<OrderBy>;
+  id?: Maybe<OrderBy>;
+  stars?: Maybe<OrderBy>;
+  updated_at?: Maybe<OrderBy>;
+  word?: Maybe<OrderBy>;
+};
+
+export type PlayerPhrasesPkColumnsInput = {
+  id: Scalars['uuid'];
+};
+
+export enum PlayerPhrasesSelectColumn {
+  CardId = 'card_id',
+  CreatedAt = 'created_at',
+  Id = 'id',
+  Stars = 'stars',
+  UpdatedAt = 'updated_at',
+  Word = 'word'
+}
+
+export type PlayerPhrasesSetInput = {
+  card_id?: Maybe<Scalars['uuid']>;
+  created_at?: Maybe<Scalars['timestamptz']>;
+  id?: Maybe<Scalars['uuid']>;
+  stars?: Maybe<Scalars['smallint']>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
+  word?: Maybe<Scalars['String']>;
+};
+
+export type PlayerPhrasesStddevFields = {
+  stars?: Maybe<Scalars['Float']>;
+};
+
+export type PlayerPhrasesStddevPopFields = {
+  stars?: Maybe<Scalars['Float']>;
+};
+
+export type PlayerPhrasesStddevSampFields = {
+  stars?: Maybe<Scalars['Float']>;
+};
+
+export type PlayerPhrasesStreamCursorInput = {
+  initial_value: PlayerPhrasesStreamCursorValueInput;
+  ordering?: Maybe<CursorOrdering>;
+};
+
+export type PlayerPhrasesStreamCursorValueInput = {
+  card_id?: Maybe<Scalars['uuid']>;
+  created_at?: Maybe<Scalars['timestamptz']>;
+  id?: Maybe<Scalars['uuid']>;
+  stars?: Maybe<Scalars['smallint']>;
+  updated_at?: Maybe<Scalars['timestamptz']>;
+  word?: Maybe<Scalars['String']>;
+};
+
+export type PlayerPhrasesSumFields = {
+  stars?: Maybe<Scalars['smallint']>;
+};
+
+export enum PlayerPhrasesUpdateColumn {
+  CardId = 'card_id',
+  CreatedAt = 'created_at',
+  Id = 'id',
+  Stars = 'stars',
+  UpdatedAt = 'updated_at',
+  Word = 'word'
+}
+
+export type PlayerPhrasesUpdates = {
+  _inc?: Maybe<PlayerPhrasesIncInput>;
+  _set?: Maybe<PlayerPhrasesSetInput>;
+  where: PlayerPhrasesBoolExp;
+};
+
+export type PlayerPhrasesVarPopFields = {
+  stars?: Maybe<Scalars['Float']>;
+};
+
+export type PlayerPhrasesVarSampFields = {
+  stars?: Maybe<Scalars['Float']>;
+};
+
+export type PlayerPhrasesVarianceFields = {
+  stars?: Maybe<Scalars['Float']>;
+};
 
 export type Players = {
   client_uuid?: Maybe<Scalars['uuid']>;
@@ -1857,6 +2094,9 @@ export type QueryRoot = {
   games: Array<Games>;
   games_aggregate: GamesAggregate;
   games_by_pk?: Maybe<Games>;
+  player_phrases: Array<PlayerPhrases>;
+  player_phrases_aggregate: PlayerPhrasesAggregate;
+  player_phrases_by_pk?: Maybe<PlayerPhrases>;
   players: Array<Players>;
   players_aggregate: PlayersAggregate;
   players_by_pk?: Maybe<Players>;
@@ -1985,6 +2225,29 @@ export type QueryRootGamesAggregateArgs = {
 
 
 export type QueryRootGamesByPkArgs = {
+  id: Scalars['uuid'];
+};
+
+
+export type QueryRootPlayerPhrasesArgs = {
+  distinct_on?: Maybe<Array<PlayerPhrasesSelectColumn>>;
+  limit?: Maybe<Scalars['Int']>;
+  offset?: Maybe<Scalars['Int']>;
+  order_by?: Maybe<Array<PlayerPhrasesOrderBy>>;
+  where?: Maybe<PlayerPhrasesBoolExp>;
+};
+
+
+export type QueryRootPlayerPhrasesAggregateArgs = {
+  distinct_on?: Maybe<Array<PlayerPhrasesSelectColumn>>;
+  limit?: Maybe<Scalars['Int']>;
+  offset?: Maybe<Scalars['Int']>;
+  order_by?: Maybe<Array<PlayerPhrasesOrderBy>>;
+  where?: Maybe<PlayerPhrasesBoolExp>;
+};
+
+
+export type QueryRootPlayerPhrasesByPkArgs = {
   id: Scalars['uuid'];
 };
 
@@ -2475,6 +2738,10 @@ export type SubscriptionRoot = {
   games_aggregate: GamesAggregate;
   games_by_pk?: Maybe<Games>;
   games_stream: Array<Games>;
+  player_phrases: Array<PlayerPhrases>;
+  player_phrases_aggregate: PlayerPhrasesAggregate;
+  player_phrases_by_pk?: Maybe<PlayerPhrases>;
+  player_phrases_stream: Array<PlayerPhrases>;
   players: Array<Players>;
   players_aggregate: PlayersAggregate;
   players_by_pk?: Maybe<Players>;
@@ -2644,6 +2911,36 @@ export type SubscriptionRootGamesStreamArgs = {
   batch_size: Scalars['Int'];
   cursor: Array<Maybe<GamesStreamCursorInput>>;
   where?: Maybe<GamesBoolExp>;
+};
+
+
+export type SubscriptionRootPlayerPhrasesArgs = {
+  distinct_on?: Maybe<Array<PlayerPhrasesSelectColumn>>;
+  limit?: Maybe<Scalars['Int']>;
+  offset?: Maybe<Scalars['Int']>;
+  order_by?: Maybe<Array<PlayerPhrasesOrderBy>>;
+  where?: Maybe<PlayerPhrasesBoolExp>;
+};
+
+
+export type SubscriptionRootPlayerPhrasesAggregateArgs = {
+  distinct_on?: Maybe<Array<PlayerPhrasesSelectColumn>>;
+  limit?: Maybe<Scalars['Int']>;
+  offset?: Maybe<Scalars['Int']>;
+  order_by?: Maybe<Array<PlayerPhrasesOrderBy>>;
+  where?: Maybe<PlayerPhrasesBoolExp>;
+};
+
+
+export type SubscriptionRootPlayerPhrasesByPkArgs = {
+  id: Scalars['uuid'];
+};
+
+
+export type SubscriptionRootPlayerPhrasesStreamArgs = {
+  batch_size: Scalars['Int'];
+  cursor: Array<Maybe<PlayerPhrasesStreamCursorInput>>;
+  where?: Maybe<PlayerPhrasesBoolExp>;
 };
 
 
@@ -3607,6 +3904,21 @@ export type RateAiCardMutationVariables = {
 
 export type RateAiCardMutation = { insert_ai_card_ratings_one?: Maybe<Pick<AiCardRatings, 'card_id' | 'stars'>> };
 
+export type PlayerPhrasesQueryVariables = {
+  gameId: Scalars['uuid'];
+};
+
+
+export type PlayerPhrasesQuery = { player_phrases: Array<Pick<PlayerPhrases, 'card_id' | 'stars'>> };
+
+export type RatePlayerPhraseMutationVariables = {
+  cardId: Scalars['uuid'];
+  stars: Scalars['smallint'];
+};
+
+
+export type RatePlayerPhraseMutation = { update_player_phrases?: Maybe<Pick<PlayerPhrasesMutationResponse, 'affected_rows'>> };
+
 export type StartGameMutationVariables = {};
 
 
@@ -4077,6 +4389,73 @@ export function useRateAiCardMutation(baseOptions?: ApolloReactHooks.MutationHoo
 export type RateAiCardMutationHookResult = ReturnType<typeof useRateAiCardMutation>;
 export type RateAiCardMutationResult = ApolloReactCommon.MutationResult<RateAiCardMutation>;
 export type RateAiCardMutationOptions = ApolloReactCommon.BaseMutationOptions<RateAiCardMutation, RateAiCardMutationVariables>;
+export const PlayerPhrasesDocument = gql`
+    query PlayerPhrases($gameId: uuid!) {
+  player_phrases(where: {card: {game_id: {_eq: $gameId}}}) {
+    card_id
+    stars
+  }
+}
+    `;
+
+/**
+ * __usePlayerPhrasesQuery__
+ *
+ * To run a query within a React component, call `usePlayerPhrasesQuery` and pass it any options that fit your needs.
+ * When your component renders, `usePlayerPhrasesQuery` returns an object from Apollo Client that contains loading, error, and data properties 
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = usePlayerPhrasesQuery({
+ *   variables: {
+ *      gameId: // value for 'gameId'
+ *   },
+ * });
+ */
+export function usePlayerPhrasesQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<PlayerPhrasesQuery, PlayerPhrasesQueryVariables>) {
+        return ApolloReactHooks.useQuery<PlayerPhrasesQuery, PlayerPhrasesQueryVariables>(PlayerPhrasesDocument, baseOptions);
+      }
+export function usePlayerPhrasesLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<PlayerPhrasesQuery, PlayerPhrasesQueryVariables>) {
+          return ApolloReactHooks.useLazyQuery<PlayerPhrasesQuery, PlayerPhrasesQueryVariables>(PlayerPhrasesDocument, baseOptions);
+        }
+export type PlayerPhrasesQueryHookResult = ReturnType<typeof usePlayerPhrasesQuery>;
+export type PlayerPhrasesLazyQueryHookResult = ReturnType<typeof usePlayerPhrasesLazyQuery>;
+export type PlayerPhrasesQueryResult = ApolloReactCommon.QueryResult<PlayerPhrasesQuery, PlayerPhrasesQueryVariables>;
+export const RatePlayerPhraseDocument = gql`
+    mutation RatePlayerPhrase($cardId: uuid!, $stars: smallint!) {
+  update_player_phrases(where: {card_id: {_eq: $cardId}}, _set: {stars: $stars}) {
+    affected_rows
+  }
+}
+    `;
+export type RatePlayerPhraseMutationFn = ApolloReactCommon.MutationFunction<RatePlayerPhraseMutation, RatePlayerPhraseMutationVariables>;
+
+/**
+ * __useRatePlayerPhraseMutation__
+ *
+ * To run a mutation, you first call `useRatePlayerPhraseMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useRatePlayerPhraseMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [ratePlayerPhraseMutation, { data, loading, error }] = useRatePlayerPhraseMutation({
+ *   variables: {
+ *      cardId: // value for 'cardId'
+ *      stars: // value for 'stars'
+ *   },
+ * });
+ */
+export function useRatePlayerPhraseMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<RatePlayerPhraseMutation, RatePlayerPhraseMutationVariables>) {
+        return ApolloReactHooks.useMutation<RatePlayerPhraseMutation, RatePlayerPhraseMutationVariables>(RatePlayerPhraseDocument, baseOptions);
+      }
+export type RatePlayerPhraseMutationHookResult = ReturnType<typeof useRatePlayerPhraseMutation>;
+export type RatePlayerPhraseMutationResult = ApolloReactCommon.MutationResult<RatePlayerPhraseMutation>;
+export type RatePlayerPhraseMutationOptions = ApolloReactCommon.BaseMutationOptions<RatePlayerPhraseMutation, RatePlayerPhraseMutationVariables>;
 export const StartGameDocument = gql`
     mutation StartGame {
   insert_games_one(object: {}) {

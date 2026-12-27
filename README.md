@@ -50,6 +50,8 @@ If the game is running, the saved ratings are used, just as in a real game.
 
 On the final page the host can give each AI card 1 to 5 stars, saved in the `ai_card_ratings` table. Later prompts include up to 15 random 5-star words as good examples and up to 15 random 1-star words as bad ones. With no such ratings, nothing is added. Ratings are shared by every game on the server.
 
+When a game ends, the phrases its players wrote are copied to the `player_phrases` table, without who wrote them. The host can rate those too. Nothing uses this pool yet: it is there for reusing the good ones later.
+
 ## Automated tests
 
 ```bash

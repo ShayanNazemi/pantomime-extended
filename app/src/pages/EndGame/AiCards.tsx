@@ -1,14 +1,12 @@
-import { Box, Chip, Typography } from "@material-ui/core"
-import StarRating from "components/StarRating"
+import { Box, Typography } from "@material-ui/core"
 import { CurrentGameContext } from "contexts/CurrentGame"
 import { CurrentPlayerContext, PlayerRole } from "contexts/CurrentPlayer"
-import { NotificationContext } from "contexts/Notification"
 import { useAiCardRatingsQuery, useRateAiCardMutation } from "generated/graphql"
 import { useTitleStyle } from "index"
-import { filter, isEmpty } from "lodash"
+import { filter } from "lodash"
+import RateCards, { CardChip } from "pages/EndGame/RateCards"
 import * as React from "react"
 import { useTranslation } from "react-i18next"
-import { palette } from "theme"
 
 /** Reveals the AI's cards. The host can rate them, which steers future games. */
 function AiCards() {
@@ -16,7 +14,6 @@ function AiCards() {
   const titleClasses = useTitleStyle()
   const currentGame = React.useContext(CurrentGameContext)
   const currentPlayer = React.useContext(CurrentPlayerContext)
-  const notification = React.useContext(NotificationContext)
   const isHost = currentPlayer.role === PlayerRole.Host
 
   const { data } = useAiCardRatingsQuery({
@@ -25,37 +22,8 @@ function AiCards() {
     skip: !isHost,
   })
   const [rateAiCard] = useRateAiCardMutation()
-  // Ratings given on this page, shown before the server confirms them.
-  const [newRatings, setNewRatings] = React.useState<Record<string, number>>({})
 
   const aiCards = filter(currentGame.cards, "is_ai")
-  if (isEmpty(aiCards)) {
-    return null
-  }
-
-  const savedStars = (cardId: string) =>
-    data?.ai_card_ratings.find((rating) => rating.card_id === cardId)?.stars ||
-    0
-
-  const rate = async (cardId: string, stars: number) => {
-    const previous = newRatings[cardId] ?? savedStars(cardId)
-    setNewRatings((ratings) => ({ ...ratings, [cardId]: stars }))
-    try {
-      await rateAiCard({ variables: { cardId, stars } })
-    } catch (_) {
-      setNewRatings((ratings) => ({ ...ratings, [cardId]: previous }))
-      notification.send(
-        t("end.aiCards.rateFailed", "Couldn't save the rating. Try again.")
-      )
-    }
-  }
-
-  const chip = (word: string) => (
-    <Chip
-      label={word}
-      style={{ backgroundColor: palette.ivory, color: palette.ink }}
-    />
-  )
 
   return (
     <>
@@ -65,25 +33,13 @@ function AiCards() {
       {t("end.aiCards.description", "The AI slipped these into the hat:")}
       {isHost ? (
         <>
-          <Box pt={1}>
-            {aiCards.map((card) => (
-              <Box
-                key={card.id}
-                display="flex"
-                flexWrap="wrap"
-                alignItems="center"
-                justifyContent="space-between"
-                py={0.5}
-              >
-                {chip(card.word)}
-                <StarRating
-                  label={card.word}
-                  value={newRatings[card.id] ?? savedStars(card.id)}
-                  onChange={(stars) => rate(card.id, stars)}
-                />
-              </Box>
-            ))}
-          </Box>
+          <RateCards
+            cards={aiCards}
+            saved={data?.ai_card_ratings || []}
+            onRate={(cardId, stars) =>
+              rateAiCard({ variables: { cardId, stars } })
+            }
+          />
           <Typography variant="body2" color="textSecondary">
             {t(
               "end.aiCards.rateHelper",
@@ -94,7 +50,7 @@ function AiCards() {
       ) : (
         <Box display="flex" flexWrap="wrap" pt={1} style={{ gap: 8 }}>
           {aiCards.map((card) => (
-            <React.Fragment key={card.id}>{chip(card.word)}</React.Fragment>
+            <CardChip key={card.id} word={card.word} />
           ))}
         </Box>
       )}

@@ -119,6 +119,21 @@
             stars
           }
         }
+    - name: AppPlayerPhrases
+      query: |
+        query PlayerPhrases($gameId: uuid!) {
+          player_phrases(where: {card: {game_id: {_eq: $gameId}}}) {
+            card_id
+            stars
+          }
+        }
+    - name: AppRatePlayerPhrase
+      query: |
+        mutation RatePlayerPhrase($cardId: uuid!, $stars: smallint!) {
+          update_player_phrases(where: {card_id: {_eq: $cardId}}, _set: {stars: $stars}) {
+            affected_rows
+          }
+        }
     - name: AppStartGame
       query: |
         mutation StartGame {
