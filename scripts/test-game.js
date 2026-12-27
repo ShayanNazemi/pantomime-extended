@@ -14,7 +14,8 @@ const STAGES = {
   round1: "Round 1, the host's turn",
   round2: "Round 2, the host's turn",
   round3: "Round 3, the host's turn",
-  "last-card": "One card left in the last round, the host's turn",
+  "last-card":
+    "One card left in the last round; the host can also end the game early",
   finished: "All cards guessed; the host can end the game",
   end: "Final stats page, with the AI cards revealed",
 }

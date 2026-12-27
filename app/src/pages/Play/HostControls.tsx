@@ -3,9 +3,13 @@ import PlayerChip from "components/PlayerChip"
 import { CurrentGameContext } from "contexts/CurrentGame"
 import {
   CurrentGameSubscription,
+  GameStateEnum,
   useEndCurrentTurnAndStartNextTurnMutation,
+  useUpdateGameStateMutation,
 } from "generated/graphql"
 import { useTitleStyle } from "index"
+import { unbeatableTeam } from "lib/score"
+import { TeamColor } from "lib/team"
 import { nextPlayerForNextTeam, nextPlayerForSameTeam } from "lib/turn"
 import * as React from "react"
 import { Trans, useTranslation } from "react-i18next"
@@ -20,6 +24,16 @@ function HostControls(props: {
   const currentGame = React.useContext(CurrentGameContext)
   const titleClasses = useTitleStyle()
   const [endTurn] = useEndCurrentTurnAndStartNextTurnMutation()
+
+  const [updateGameState] = useUpdateGameStateMutation()
+
+  const winningTeam = unbeatableTeam(currentGame)
+  const winningTeamName = t(
+    `teams.teamName.${winningTeam}`,
+    `Team ${winningTeam}`
+  )
+  // Cards guessed in a turn are only saved when it ends
+  const turnInProgress = Boolean(props.activeTurn.started_at)
 
   const nextPlayerActiveTeam = nextPlayerForSameTeam(
     props.activePlayer,
@@ -49,6 +63,51 @@ function HostControls(props: {
           }}
         ></Divider>
       </Grid>
+
+      {winningTeam && (
+        <Grid item style={{ textAlign: "center" }}>
+          <Box pb={1} style={{ color: TeamColor[winningTeam] }}>
+            {t(
+              "hostControls.endEarly.description",
+              "{{ teamName }} has more than half of all the points, so nobody can catch up.",
+              { teamName: winningTeamName }
+            )}
+          </Box>
+          <Button
+            variant="contained"
+            color="primary"
+            disabled={turnInProgress}
+            onClick={() => {
+              if (
+                window.confirm(
+                  t(
+                    "hostControls.endEarly.confirmation",
+                    "End the game now? {{ teamName }} wins, and everyone goes to the final page. This can't be undone.",
+                    { teamName: winningTeamName }
+                  )
+                )
+              ) {
+                updateGameState({
+                  variables: {
+                    id: currentGame.id,
+                    state: GameStateEnum.Ended,
+                  },
+                })
+              }
+            }}
+          >
+            {t("hostControls.endEarly.button", "End the game now")}
+          </Button>
+          {turnInProgress && (
+            <Box pt={1} style={{ color: muted }}>
+              {t(
+                "hostControls.endEarly.wait",
+                "You can end it when this turn is over."
+              )}
+            </Box>
+          )}
+        </Grid>
+      )}
 
       <Grid item>
         <Box display="flex" alignItems="center" justifyContent="flex-start">

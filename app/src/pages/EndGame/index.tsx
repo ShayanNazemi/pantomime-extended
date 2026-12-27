@@ -3,12 +3,13 @@ import { PlayerChipList } from "components/PlayerChipList"
 import { CurrentGameContext } from "contexts/CurrentGame"
 import { CurrentPlayerContext, PlayerRole } from "contexts/CurrentPlayer"
 import { useTitleStyle } from "index"
-import { teamScore } from "lib/score"
+import { playerScore, teamScore } from "lib/score"
 import { Team, TeamColor } from "lib/team"
-import { every, filter, flatMap, isEmpty, reject, some } from "lodash"
+import { every, filter, isEmpty, max, some } from "lodash"
 import { siteUrl } from "lib/siteUrl"
 import AiCards from "pages/EndGame/AiCards"
 import PlayerCards from "pages/EndGame/PlayerCards"
+import PlayerScores from "pages/EndGame/PlayerScores"
 import * as React from "react"
 import { Trans, useTranslation } from "react-i18next"
 import { Redirect } from "react-router-dom"
@@ -27,34 +28,12 @@ function EndGame() {
   const titleClasses = useTitleStyle()
   const [redirectHome, setRedirectHome] = React.useState(false)
 
-  const turnsByPlayer = new Map()
-  currentGame.turns.forEach((turn) => {
-    turnsByPlayer.set(
-      turn.player_id,
-      reject(
-        (turnsByPlayer.get(turn.player_id) || []).concat([
-          turn.completed_card_ids,
-        ]),
-        (arr) => isEmpty(arr)
-      )
-    )
-  })
-
-  const scoresByPlayer = new Map()
-  turnsByPlayer.forEach((value, key) => {
-    scoresByPlayer.set(key, flatMap(value).length)
-  })
-
-  let highScore = -1
-  scoresByPlayer.forEach((value, key) => {
-    if (value > highScore) {
-      highScore = value
-    }
-  })
-
+  const scoreOf = (player: { id: string }) =>
+    playerScore(player.id, currentGame.turns)
+  const highScore = max(currentGame.players.map(scoreOf))
   const highScorePlayers = filter(
     currentGame.players,
-    (player) => scoresByPlayer.get(player.id) === highScore
+    (player) => scoreOf(player) === highScore
   )
 
   const redScore = teamScore(Team.Red, currentGame.turns, currentGame.players)
@@ -119,9 +98,10 @@ function EndGame() {
           </Grid>
         )}
         <Grid item>
-          {t("end.yourScore", "You scored {{ score }} across all rounds.", {
-            score: scoresByPlayer.get(currentPlayer.id) || 0,
-          })}
+          <Divider variant="fullWidth"></Divider>
+        </Grid>
+        <Grid item>
+          <PlayerScores />
         </Grid>
         {some(currentGame.cards, "is_ai") && (
           <>
