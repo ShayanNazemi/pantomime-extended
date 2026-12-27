@@ -25,7 +25,7 @@ import {
   nextPlayerForNextTeam,
   nextPlayerForSameTeam,
 } from "lib/turn"
-import { compact, filter, includes, reject, sample } from "lodash"
+import { compact, filter, includes, minBy, reject, sample } from "lodash"
 import * as React from "react"
 import { isMobile } from "react-device-detect"
 import { Trans, useTranslation } from "react-i18next"
@@ -38,6 +38,26 @@ enum ShownCardStatus {
   Incomplete = "incomplete",
   Incorrect = "incorrect",
 }
+
+type Cards = CurrentGameSubscription["games"][0]["cards"]
+type ShownCards = Map<
+  number,
+  { status: ShownCardStatus; startedAt: Date; endedAt: Date }
+>
+
+const cardsToGuess = (cardsInBowl: Cards, shownCards: ShownCards) =>
+  reject(
+    cardsInBowl,
+    (card) => shownCards.get(card.id)?.status === ShownCardStatus.Complete
+  )
+
+// Cards nobody has seen this turn come first. After those, the skipped ones
+// come back, longest ago first, until time runs out or all are guessed.
+const nextCard = (cardsInBowl: Cards, shownCards: ShownCards) =>
+  sample(reject(cardsInBowl, (card) => shownCards.has(card.id))) ||
+  minBy(cardsToGuess(cardsInBowl, shownCards), (card) =>
+    shownCards.get(card.id)?.endedAt.getTime()
+  )
 
 const GreenCheckbox = withStyles({
   root: {
@@ -76,17 +96,28 @@ function YourTurnContent(props: {
   >(null)
 
   const [shownCardsInActiveTurn, setShownCardsInActiveTurn] = React.useState<
-    Map<number, { status: ShownCardStatus; startedAt: Date; endedAt: Date }>
+    ShownCards
   >(new Map())
+
+  const isLastCard =
+    cardsToGuess(props.cardsInBowl, shownCardsInActiveTurn).length === 1
 
   // Attach keyboard shortcuts to the Correct and Skip actions
   const SHORTCUTS_COMPLETE = [" ", "c"]
   const SHORTCUTS_SKIP = ["s"]
   const upHandler = (event: KeyboardEvent) => {
+    if (props.activeTurnPlayState !== ActiveTurnPlayState.Playing) {
+      return
+    }
+    if (event.key === " ") {
+      // or the space bar would also press the button that was clicked last
+      event.preventDefault()
+    }
     if (includes(SHORTCUTS_COMPLETE, event.key)) {
       onNextCardClick(ShownCardStatus.Complete)
     } else if (
       currentGame.allow_card_skips &&
+      !isLastCard &&
       includes(SHORTCUTS_SKIP, event.key)
     ) {
       onNextCardClick(ShownCardStatus.Skipped)
@@ -97,7 +128,7 @@ function YourTurnContent(props: {
     return () => {
       window.removeEventListener("keyup", upHandler)
     }
-  }, [activeCard])
+  }) // on every render, so it never works with an outdated list of cards
 
   React.useEffect(() => {
     if (activeCard && props.secondsLeft <= 0) {
@@ -124,43 +155,31 @@ function YourTurnContent(props: {
   }, [props.secondsLeft])
 
   const onNextCardClick = (status: ShownCardStatus) => {
-    if (activeCard) {
-      // mark the active card as "complete" or "skipped"
-      const shownCard = shownCardsInActiveTurn.get(activeCard.id)
-      if (shownCard) {
-        setShownCardsInActiveTurn(
-          new Map(
-            shownCardsInActiveTurn.set(activeCard.id, {
-              ...shownCard,
-              status: status,
-              endedAt: new Date(),
-            })
-          )
-        )
-      }
+    if (!activeCard) {
+      return
+    }
+    const now = new Date()
+    const shownCards: ShownCards = new Map(shownCardsInActiveTurn)
 
-      const nextSet = drawableCardsWithoutCompletedCardsInActiveTurn(
-        props.cardsInBowl,
-        [...shownCardsInActiveTurn.keys()]
-      )
-      const outOfCards = nextSet.length === 0
-      if (outOfCards) {
-        props.onOutOfCards()
-      } else {
-        const nextActiveCard = sample(nextSet) || null
-        if (nextActiveCard) {
-          setActiveCard(nextActiveCard)
-          setShownCardsInActiveTurn(
-            new Map(
-              shownCardsInActiveTurn.set(nextActiveCard.id, {
-                status: ShownCardStatus.Incomplete,
-                startedAt: new Date(),
-                endedAt: new Date(),
-              })
-            )
-          )
-        }
-      }
+    // mark the active card as "complete" or "skipped"
+    const shownCard = shownCards.get(activeCard.id)
+    if (shownCard) {
+      shownCards.set(activeCard.id, { ...shownCard, status, endedAt: now })
+    }
+
+    const nextActiveCard = nextCard(props.cardsInBowl, shownCards)
+    if (nextActiveCard) {
+      shownCards.set(nextActiveCard.id, {
+        status: ShownCardStatus.Incomplete,
+        startedAt: shownCards.get(nextActiveCard.id)?.startedAt || now,
+        endedAt: now,
+      })
+      setActiveCard(nextActiveCard)
+    }
+    setShownCardsInActiveTurn(shownCards)
+
+    if (!nextActiveCard) {
+      props.onOutOfCards()
     }
   }
 
@@ -308,6 +327,14 @@ function YourTurnContent(props: {
           </>
         )}
 
+        {props.activeTurnPlayState === ActiveTurnPlayState.Playing &&
+          currentGame.allow_card_skips &&
+          isLastCard && (
+            <Grid item style={{ color: palette.candle }}>
+              {t("play.yourTurn.lastCard", "This is the only card left!")}
+            </Grid>
+          )}
+
         {/* Controls */}
         <Grid item container justify="space-around">
           {props.activeTurnPlayState === ActiveTurnPlayState.Playing && (
@@ -316,6 +343,7 @@ function YourTurnContent(props: {
                 <Grid item>
                   <Button
                     color="default"
+                    disabled={isLastCard}
                     onClick={async () => {
                       onNextCardClick(ShownCardStatus.Skipped)
                     }}

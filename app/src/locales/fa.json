@@ -184,6 +184,7 @@
       "emptyCard": "کارت‌ها اینجا می‌آیند!",
       "leftoverSeconds": "{{ count }} ثانیه از این نوبت مانده و دور بعد را با همان شروع می‌کنی!",
       "startTurnButton": "شروع نوبت",
+      "lastCard": "فقط همین کارت مانده!",
       "endTurnButton": "پایان نوبت",
       "skipTurnButton": "رد کردن نوبت",
       "skipTurnConfirmation": "مطمئنی می‌خواهی نوبتت را رد کنی؟",

@@ -3,6 +3,7 @@
 A Persian party guessing game in three rounds (describe it, one word, act it out), based on [Fishbowl](https://github.com/avimoondra/fishbowl) by Avinash Moondra. The game logic is the same. What's different:
 
 - Persian, right to left, with its own look
+- Skipped cards come back in the same turn once the player has seen all the others
 - **Mystery cards (کارت‌های مرموز):** an AI slips a few words into the hat that nobody has seen, not even the host
 
 ## Run it locally
